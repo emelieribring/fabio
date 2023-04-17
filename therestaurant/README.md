@@ -49,7 +49,7 @@ Projektet skall finnas i ett git-repo och samtliga studenters commits skall finn
 **KRAVLISTA**
 
 *För G*
-En fungerande applikation med samtliga sidor uppsatta med react router.
+En fungerande applikation med samtliga sidor uppsatta med **react router**.
 Resultatet från sökningen (av lediga tider) skall presenteras på ett genomtänkt sätt, kanske genom en radioknappslista eller en rullgardinsmeny.
 Administrationsgränssnittet finns med.
 Kunna visa befintliga bokningar.
