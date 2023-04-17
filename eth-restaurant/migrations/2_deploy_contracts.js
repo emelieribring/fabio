@@ -1,4 +1,4 @@
-var Restaurants = artifacts.require("./../contracts/restaurants.sol");
+const Restaurants = artifacts.require("./Restaurants.sol");
 
 module.exports = function (deployer) {
   deployer.deploy(Restaurants);
