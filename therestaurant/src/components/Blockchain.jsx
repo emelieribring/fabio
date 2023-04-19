@@ -1,41 +1,73 @@
-// display info on UI that we are successfully interacting with the blockchain
+import React, { useState, useEffect } from "react";
+import {
+  getWeb3,
+  getContract,
+  createRestaurant,
+  getLastRestaurant,
+  connectToBlockchain,
+} from "../services/blockchain";
 
-import { useState, useEffect } from "react";
-import { getWeb3, getContract } from "../services/blockchain";
 
-function Blockchain() {
+const Blockchain = () => {
   const [web3, setWeb3] = useState(null);
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [name, setName] = useState("");
+  const [restaurantId, setRestaurantId] = useState(null);
+  const [restaurantName, setRestaurantName] = useState("");
 
-  useEffect(() => {
-    async function connectToBlockchain() {
-      try {
-        const web3 = await getWeb3();
-        setWeb3(web3);
-
-        const contract = await getContract(web3);
-        setContract(contract);
-
-        setLoading(false);
-      } catch (error) {
-        console.error(error);
-        setLoading(false);
+// CREATE RESTAURANT
+  const handleCreateRestaurant = async () => {
+    try {
+      const result = await createRestaurant(web3, name);
+      if (result) {
+        const { restaurantId, restaurantName } = result;
+        console.log(
+          `Restaurant created with ID: ${restaurantId} and name: ${restaurantName}`
+        );
+        setRestaurantId(restaurantId);
+        setRestaurantName(restaurantName);
       }
+    } catch (error) {
+      console.error(error);
     }
-    connectToBlockchain();
-  }, []);
+  };
+
+// CONNECT TO BLOCKCHAIN
+ useEffect(() => {
+   async function init() {
+     const result = await connectToBlockchain();
+     if (result) {
+       setWeb3(result.web3);
+       setContract(result.contract);
+     }
+     setLoading(false);
+   }
+   init();
+ }, []);
 
   if (loading) {
-    return <p>Page loading...</p>;
+    return <p>Loading...</p>;
   }
 
   return (
     <div>
       <p>Smart contract address: {contract.options.address}</p>
       <p>Blockchain component works!</p>
+      <input
+        type="text"
+        placeholder="Enter restaurant name"
+        onChange={(e) => setName(e.target.value)}
+      />
+      <button onClick={handleCreateRestaurant}>Create Restaurant</button>
+      {restaurantId && restaurantName && (
+        <p>
+          Last restaurant created: {restaurantName} (ID: {restaurantId})
+        </p>
+      )}
     </div>
   );
-}
+
+};
 
 export default Blockchain;
