@@ -1,45 +1,91 @@
-// src/services/blockchain.js: use "tjänst" (service): in this file goes ALL blockchain-related functionality.
-
 import Web3 from "web3";
 import Restaurants from "../Restaurants.json";
 
-const getWeb3 = () =>
-  new Promise((resolve, reject) => {
-    window.addEventListener("load", async () => {
-      if (window.ethereum) {
-        const web3 = new Web3(window.ethereum);
-        try {
-          await window.ethereum.request({ method: "eth_requestAccounts" });
-          resolve(web3);
-        } catch (error) {
-          reject(error);
-        }
-      } else if (window.web3) {
-        const web3 = window.web3;
-        console.log("Injected web3 detected.");
-        resolve(web3);
-      } else {
-        const provider = new Web3.providers.HttpProvider(
-          "http://127.0.0.1:9545"
-        );
-        const web3 = new Web3(provider);
-        console.log("No web3 instance injected, using Local web3.");
-        resolve(web3);
-      }
-    });
-  });
 
-const getContract = async (web3) => {
-  try {
-    const networkId = await web3.eth.net.getId();
-    const deployedNetwork = Restaurants.networks[networkId];
-    return new web3.eth.Contract(
-      Restaurants.abi,
-      deployedNetwork && deployedNetwork.address
-    );
-  } catch (error) {
-    console.error(error);
+
+// CONNECT TO WEB3 BY CHECKING AVAILABLE ETHEREUM PROVIDERS
+export const getWeb3 = async () => {
+  if (window.ethereum) {
+    const web3 = new Web3(window.ethereum);
+    await window.ethereum.request({ method: "eth_requestAccounts" });
+    return web3;
+  } else if (window.web3) {
+    return new Web3(window.web3.currentProvider);
+  } else {
+    const provider = new Web3.providers.HttpProvider("http://127.0.0.1:9545");
+    return new Web3(provider);
   }
 };
 
-export { getWeb3, getContract };
+// ESTABLISH CONNECTION TO CHAIN AND RETRIEVE SMART CONTRACT
+export const connectToBlockchain = async () => {
+  try {
+    const web3Instance = await getWeb3();
+
+    const contractInstance = await getContract(web3Instance);
+
+    return {
+      web3: web3Instance,
+      contract: contractInstance,
+    };
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+};
+
+// FETCH CONTRACT ADDRESS DYNAMICALLY
+export const getContract = async (web3) => {
+  const networkId = await web3.eth.net.getId();
+  const deployedNetwork = Restaurants.networks[networkId];
+
+  if (!deployedNetwork) {
+    console.error(
+      "No deployed network found for the contract. Please check your configuration."
+    );
+    return null;
+  }
+
+  return new web3.eth.Contract(
+    Restaurants.abi,
+    deployedNetwork && deployedNetwork.address
+  );
+};
+
+// CREATE RESTAURANT 
+export const createRestaurant = async (web3, name) => {
+  if (!name) {
+    console.error("Invalid restaurant name.");
+    return null;
+  }
+
+  const accounts = await web3.eth.getAccounts();
+  const contract = await getContract(web3);
+
+  try {
+    const gas = await contract.methods
+      .createRestaurant(name)
+      .estimateGas({ from: accounts[0] });
+    const gasPrice = await web3.eth.getGasPrice();
+
+    await contract.methods
+      .createRestaurant(name)
+      .send({ from: accounts[0], gas, gasPrice });
+
+    const restaurantId = await contract.methods.restaurantCount().call();
+    const restaurant = await contract.methods.restaurants(restaurantId).call();
+
+    console.log(
+      `Restaurant created with ID: ${restaurant.id} and name: ${restaurant.name}`
+    );
+
+    return {
+      restaurantId: restaurant.id,
+      restaurantName: restaurant.name,
+      contract,
+    };
+  } catch (error) {
+    console.error("createRestaurant transaction error:", error);
+  }
+};
+
