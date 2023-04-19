@@ -4,6 +4,7 @@ import { Layout } from "./Layout";
 import { Menu } from "./Menu";
 import App from "../App";
 import { Booking } from "./Booking";
+import { AdminPanel } from "./AdminPanel";
 
 export const router = createBrowserRouter([
     {
@@ -27,6 +28,10 @@ export const router = createBrowserRouter([
             {
                 path:"/contact", //http://localhost:3000/contact
                 element: <Contact/>
+            },
+            {
+                path:"/admin", //http://localhost:3000/admin
+                element: <AdminPanel/>
             },
         ],
     },
