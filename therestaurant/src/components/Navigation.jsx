@@ -11,6 +11,7 @@ export const Navigation = ( ) => {
                 <li><NavLink to={"/contact"}>Contact</NavLink></li>
             </ul>
         </nav>
+        <button><NavLink to={"/Admin"}>Admin</NavLink></button>
         </>
     )
 }
