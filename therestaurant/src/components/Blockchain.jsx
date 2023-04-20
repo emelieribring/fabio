@@ -40,17 +40,20 @@ const Blockchain = () => {
     const accounts = await web3.eth.getAccounts();
 
     try {
-      const result = await contract.methods.createBooking(
-        restaurantId,
-        name,
-        date, // date (in Unix timestamp format)
-        time, // time (in hours, from 0 to 23)
-        partySize // party size
-      ).send({ from: accounts[0] });
-      console.log(`Booking created with transaction hash: ${result.transactionHash}`, createBooking);
-    } catch (error) {
-      console.error(error);
-    }
+        const result = await contract.methods.createBooking(
+          restaurantId,
+          name,
+          date, // date (in Unix timestamp format)
+          time, // time (in hours, from 0 to 23)
+          partySize // party size
+        ).send({ from: accounts[0] })
+        .once("receipt", async (receipt) => {
+          console.log(receipt);
+        })
+        console.log(`Booking created with transaction hash: ${result.transactionHash}`, createBooking);
+      } catch (error) {
+        console.error(error);
+      }
   };
 
 
