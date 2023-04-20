@@ -46,7 +46,6 @@ export const Booking = ({createBooking}) => {
 
   return (
     <div>
-    <div>
       <h1>Book a table</h1>
       <form onSubmit={handleSubmit}>
         <div>
