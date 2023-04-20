@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { Booking } from "./Booking";
 import {
   getWeb3,
   getContract,
@@ -6,6 +7,7 @@ import {
   getLastRestaurant,
   connectToBlockchain,
 } from "../services/blockchain";
+
 
 
 const Blockchain = () => {
@@ -32,6 +34,28 @@ const Blockchain = () => {
       console.error(error);
     }
   };
+
+  const createBooking = async (restaurantId, name, date, time, partySize) => {
+
+    const accounts = await web3.eth.getAccounts();
+
+    try {
+        const result = await contract.methods.createBooking(
+          restaurantId,
+          name,
+          date, // date (in Unix timestamp format)
+          time, // time (in hours, from 0 to 23)
+          partySize // party size
+        ).send({ from: accounts[0] })
+        .once("receipt", async (receipt) => {
+          console.log(receipt);
+        })
+        console.log(`Booking created with transaction hash: ${result.transactionHash}`, createBooking);
+      } catch (error) {
+        console.error(error);
+      }
+  };
+
 
 // CONNECT TO BLOCKCHAIN
  useEffect(() => {
@@ -65,6 +89,8 @@ const Blockchain = () => {
           Last restaurant created: {restaurantName} (ID: {restaurantId})
         </p>
       )}
+      <h1>Restaurant booking system</h1>
+      <Booking createBooking={createBooking} />
     </div>
   );
 
