@@ -1,8 +1,6 @@
 import Web3 from "web3";
 import Restaurants from "../Restaurants.json";
 
-
-
 // CONNECT TO WEB3 BY CHECKING AVAILABLE ETHEREUM PROVIDERS
 export const getWeb3 = async () => {
   if (window.ethereum) {

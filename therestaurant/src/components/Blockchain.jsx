@@ -8,8 +8,6 @@ import {
   connectToBlockchain,
 } from "../services/blockchain";
 
-
-
 const Blockchain = () => {
   const [web3, setWeb3] = useState(null);
   const [contract, setContract] = useState(null);
@@ -56,7 +54,6 @@ const Blockchain = () => {
       }
   };
 
-
 // CONNECT TO BLOCKCHAIN
  useEffect(() => {
    async function init() {
@@ -89,8 +86,6 @@ const Blockchain = () => {
           Last restaurant created: {restaurantName} (ID: {restaurantId})
         </p>
       )}
-      <h1>Restaurant booking system</h1>
-      <Booking createBooking={createBooking} />
     </div>
   );
 
