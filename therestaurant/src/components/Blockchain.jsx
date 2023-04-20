@@ -33,6 +33,21 @@ const Blockchain = () => {
     }
   };
 
+  const createBooking = async () => {
+    try {
+      const result = await contract.methods.createBooking(
+        restaurantId,
+        1648960800, // date (in Unix timestamp format)
+        14, // time (in hours, from 0 to 23)
+        4 // party size
+      ).send({ from: web3.eth.defaultAccount });
+      console.log(`Booking created with transaction hash: ${result.transactionHash}`, createBooking);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+
 // CONNECT TO BLOCKCHAIN
  useEffect(() => {
    async function init() {
