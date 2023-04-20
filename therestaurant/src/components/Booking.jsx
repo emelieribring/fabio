@@ -45,7 +45,7 @@ export const Booking = ({createBooking}) => {
 //  <div id="calendar"><DisplayCalendar /></div>
 
   return (
-    
+    <div>
     <div>
       <h1>Book a table</h1>
       <form onSubmit={handleSubmit}>
