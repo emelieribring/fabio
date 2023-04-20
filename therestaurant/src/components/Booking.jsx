@@ -1,9 +1,10 @@
 import { useState } from "react";
 import React from "react";
+import { createBooking } from "..//services/blockchain.js"
 // import { DisplayCalendar } from "../components/DisplayCalendar";
 
 
-export const Booking = ({createBooking}) => {
+export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
