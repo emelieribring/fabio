@@ -12,7 +12,7 @@ export const getWeb3 = async () => {
   } else if (window.web3) {
     return new Web3(window.web3.currentProvider);
   } else {
-    const provider = new Web3.providers.HttpProvider("http://127.0.0.1:9545");
+    const provider = new Web3.providers.HttpProvider("http://127.0.0.1:7545");
     return new Web3(provider);
   }
 };
