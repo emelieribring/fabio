@@ -10,7 +10,7 @@ export const Navigation = ( ) => {
                 <li><NavLink to={"/menu"}>Menu</NavLink></li>
                 <li><NavLink to={"/contact"}>Contact</NavLink></li>
             </ul>
-        </nav>
+        </nav>     
         </>
     )
 }

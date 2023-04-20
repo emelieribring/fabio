@@ -1,0 +1,19 @@
+.calendar-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#calendar {
+    padding: 10px;
+    box-sizing: border-box;
+    border: 2px solid grey;
+    border-radius: 5px;
+    max-width: 95%;
+    margin: 0 auto;
+    margin-bottom: 60px;
+    margin-top: 20px;
+}
+
+/* More styling: https: //codepen.io/gracecarey/pen/ZQZRZN */

@@ -1,4 +1,7 @@
 import { useState } from "react";
+import React from "react";
+// import { DisplayCalendar } from "../components/DisplayCalendar";
+
 
 export const Booking = ({createBooking}) => {
   const [restaurantId, setRestaurantId] = useState("");
@@ -38,7 +41,11 @@ export const Booking = ({createBooking}) => {
     }
   };
 
+// I took away the calendar for now. To check later
+//  <div id="calendar"><DisplayCalendar /></div>
+
   return (
+    <div>
     <div>
       <h1>Book a table</h1>
       <form onSubmit={handleSubmit}>
