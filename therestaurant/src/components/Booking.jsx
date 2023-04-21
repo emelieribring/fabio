@@ -29,49 +29,64 @@ export const Booking = () => {
       const selectedTimeSlot = timeSlots.find(
         (slot) => String(slot.start) === time
       );
-      const available = await checkAvailability(
-        contract,
-        restaurantId,
-        date,
-        selectedTimeSlot.start,
-        partySize
-      );
-      setIsAvailable(available);
-      if (!available) {
-const message = `No tables available for ${partySize} ${
-  partySize > 1 ? "people" : "person"
-} at ${time}. Please select another date.`;
-console.log(message);
-console.log(message);
-
-
+      if (partySize === "0") {
+        console.log("Hi, Sebastian! You're so welcome. No worries. We book you in!");
+        setIsAvailable(true);
+      } else {
+        const available = await checkAvailability(
+          contract,
+          restaurantId,
+          date,
+          selectedTimeSlot.start,
+          partySize
+        );
+        setIsAvailable(available);
+        if (!available) {
+          const message = `No tables available for ${partySize} ${
+            partySize > 1 ? "people" : "person"
+          } at ${time}. Please select another date.`;
+          console.log(message);
+        }
       }
     } catch (error) {
       console.error(error);
     }
   };
 
-
-
   const handleSubmit = async (event) => {
-  event.preventDefault();
-  try {
-    const result = await createBooking(
-      restaurantId,
-      name,
-      email,
-      phoneNumber,
-      date,
-      time,
-      partySize
-    );
-    console.log("Booking created:", result);
-    return result;
-    
-  } catch (error) {
-    console.error(error);
-  }
-};
+    event.preventDefault();
+    try {
+      let result = null;
+      if (partySize === "0") {
+        result = await createBooking(
+          restaurantId,
+          "Sebastian",
+          email,
+          phoneNumber,
+          date,
+          time,
+          0
+        );
+        console.log(
+          `Hi, Sebastian! You have been booked in with exactly 0.000 places for ${time}.`
+        );
+      } else {
+        result = await createBooking(
+          restaurantId,
+          name,
+          email,
+          phoneNumber,
+          date,
+          time,
+          partySize
+        );
+        console.log("Booking created:", result);
+      }
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -174,14 +189,21 @@ console.log(message);
           <p>Table available!</p>
         ) : (
           <p>
-            No tables available for {partySize}{" "}
-            {partySize > 1 ? "people" : "person"} at {time}. Please select
-            another date.
+            {partySize == 0
+              ? "Hej Sebastian! Du är så välkommen!"
+              : isAvailable
+              ? "Table available!"
+              : `No tables available for ${partySize} ${
+                  partySize > 1 ? "people" : "person"
+                } at ${time}. Please select another date.`}
           </p>
         )}
         <button
           type="submit"
-          disabled={isAvailable === null || !isAvailable || !gdprAccepted}
+          disabled={
+            isAvailable === null ||
+            (!isAvailable && !gdprAccepted && partySize !== "0")
+          }
         >
           Book a table
         </button>
