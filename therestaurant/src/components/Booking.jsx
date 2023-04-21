@@ -30,7 +30,9 @@ export const Booking = () => {
         (slot) => String(slot.start) === time
       );
       if (partySize === "0") {
-        console.log("Hi, Sebastian! You're so welcome. No worries. We book you in!");
+        console.log(
+          "Hi, Sebastian! You're so welcome. No worries. We book you in!"
+        );
         setIsAvailable(true);
       } else {
         const available = await checkAvailability(
@@ -201,8 +203,9 @@ export const Booking = () => {
         <button
           type="submit"
           disabled={
-            isAvailable === null ||
-            (!isAvailable && !gdprAccepted && partySize !== "0")
+            gdprAccepted &&
+            (isAvailable === null || !isAvailable) &&
+            partySize !== 0
           }
         >
           Book a table
