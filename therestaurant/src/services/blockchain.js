@@ -114,3 +114,57 @@ export const createRestaurant = async (web3, name) => {
   };
 
 
+<<<<<<< Updated upstream
+=======
+    const dateObj = new Date(date);
+    const hour = parseInt(time, 10);
+
+    const sameTimeSlotBookings = existingBookings.filter((booking) => {
+      const bookingDate = new Date(booking.date);
+      return (
+        booking.restaurantId === restaurantId &&
+        bookingDate.toDateString() === dateObj.toDateString() &&
+        booking.time === hour
+      );
+    });
+
+    const totalTables = 15;
+    const tablesNeeded = calculateTablesUsed(partySize);
+    const tablesBooked = sameTimeSlotBookings.reduce(
+      (acc, booking) =>
+        acc + calculateTablesUsed(parseInt(booking.numberOfGuests)),
+      0
+    );
+    const availableTables = totalTables - tablesBooked;
+
+    if (tablesNeeded <= availableTables) {
+      return true;
+    } else {
+      return false;
+    }
+  } catch (error) {
+    console.error("checkAvailability error:", error);
+    return false;
+  }
+};
+
+
+// EXTRACT ALL BOOKINGS FOR ADMIN
+export const getBookings = async (contract, restaurantId) => {
+  try {
+    const bookingIds = await contract.methods.getBookings(restaurantId).call();
+    const existingBookings = await Promise.all(
+      bookingIds.map((id) => contract.methods.bookings(id).call())
+    );
+
+    const sortedBookings = existingBookings.sort((a, b) => {
+      return new Date(a.date) - new Date(b.date);
+    });
+
+    return sortedBookings;
+  } catch (error) {
+    console.error("getBookings error:", error);
+    return [];
+  }
+};
+>>>>>>> Stashed changes
