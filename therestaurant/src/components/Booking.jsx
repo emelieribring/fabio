@@ -47,7 +47,8 @@ export const Booking = () => {
       partySize
     );
     console.log("Booking created:", result);
-
+    return result;
+    
     // Update bookedTables state -- buggy!
     const newBookedTables = {
       ...bookedTables,
