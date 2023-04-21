@@ -22,7 +22,7 @@ export const DisplayBookings = () => {
     fetchBookings();
   }, []);
 
- 
+ // NEED delettebtn here bc of filter bookings, cant be seperated. (setbookings). Would rather put if-sats at row 48-54 but dont know how.
  const DeleteBtn = (id) => {
   console.log(id.id)
     const handleClick = ()=>{
