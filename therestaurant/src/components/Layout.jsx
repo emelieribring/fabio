@@ -1,8 +1,8 @@
 import { Outlet } from 'react-router-dom';
-import Blockchain from './Blockchain';
+//import Blockchain from './Blockchain';
 import { Navigation } from './Navigation';
-import { Login } from './Login';
 import './Layout.css';
+import { AdminBtn } from './AdminBtn';
 
 
 export const Layout = () => {
@@ -10,7 +10,7 @@ export const Layout = () => {
 
     return (<>
     <header>
-        <Login/> 
+        <AdminBtn/> 
         <Navigation/>
     </header>
     <main> 

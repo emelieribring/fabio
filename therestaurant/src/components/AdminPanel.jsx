@@ -4,7 +4,6 @@ import React, { useState } from "react";
 
 export const AdminPanel = () => {
   const [displayBookings, setDisplayBookings] = useState(false);
-
   const handleDisplayBookings = () => {
     setDisplayBookings(!displayBookings);
   };

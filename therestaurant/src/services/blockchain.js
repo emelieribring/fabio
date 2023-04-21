@@ -246,3 +246,21 @@ export const getBookings = async (contract, restaurantId) => {
     return [];
   }
 };
+//DELETEBOOKING
+export const deleteBooking = async (id) =>{
+    
+    const web3 = await getWeb3();
+    const accounts = await web3.eth.getAccounts();
+    const contract = await getContract(web3);
+try {
+        const result = await contract.methods
+          .removeBooking(id)
+          .send({ from: accounts[0] });
+        console.log(
+          `Booking deleted with transaction hash: ${result.transactionHash}. id: ${id}`
+        );
+        return result;
+      } catch (error) {
+        console.error(error);
+      }
+}

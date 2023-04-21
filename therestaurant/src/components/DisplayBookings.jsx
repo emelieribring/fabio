@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { connectToBlockchain, getBookings } from "../services/blockchain.js";
+import { deleteBooking } from "../services/blockchain"
 
 export const DisplayBookings = () => {
   const [bookings, setBookings] = useState([]);
@@ -20,6 +21,15 @@ export const DisplayBookings = () => {
     fetchBookings();
   }, []);
 
+ 
+ const DeleteBtn = (id) => {
+  console.log(id.id)
+    const handleClick = ()=>{
+        deleteBooking(id.id);
+    }
+    return <button onClick={handleClick}>delete</button>
+}
+
   return (
     <table>
       <thead>
@@ -35,6 +45,7 @@ export const DisplayBookings = () => {
             <td>{new Date(booking.date).toLocaleDateString()}</td>
             <td>{booking.numberOfGuests}</td>
             <td>{booking.time}:00</td>
+            <td><DeleteBtn id={booking.id}/></td>
           </tr>
         ))}
       </tbody>
