@@ -1,6 +1,7 @@
 import Web3 from "web3";
 import Restaurants from "../Restaurants.json";
 
+
  
 
 // CONNECT TO WEB3 BY CHECKING AVAILABLE ETHEREUM PROVIDERS
@@ -145,11 +146,11 @@ export const createBooking = async (
       .send({ from: accounts[0] });
 
  
+ const tablesUsed = calculateTablesUsed(partySize);
 
-    console.log(
-      `Booking created with transaction hash: ${result.transactionHash}. Time: ${time}. Party size: ${partySize}`
-    );
-    return result.transactionHash;
+ console.log(
+   `Booking created with transaction hash: ${result.transactionHash}. Time: ${time}. Party size: ${partySize}. Tables used: ${tablesUsed}`
+ );   return result.transactionHash;
   } catch (error) {
     console.error(error);
   }
@@ -160,68 +161,48 @@ export const createBooking = async (
 
 // CHECK TABLE AVAILABILITY BEFORE ENABLING BOOKING
 const calculateTablesUsed = (partySize) => {
-  return Math.ceil(partySize / 6);
+  if (partySize <= 0) return 0;
+  return Math.ceil(partySize / 6);
 };
 
  
 
+// CHECK AVAILABILITY
 export const checkAvailability = async (
-  contract,
-  restaurantId,
-  date,
-  time,
-  partySize
+  contract,
+  restaurantId,
+  date,
+  time,
+  partySize
 ) => {
-  try {
-    const restaurant = await contract.methods.restaurants(restaurantId).call();
-    const bookingIds = restaurant.bookingIds;
-    const existingBookings = bookingIds
-      ? await Promise.all(
-          bookingIds.map((id) => contract.methods.bookings(id).call())
-        )
-      : [];
+  try {
+    const allBookingIds = await contract.methods.getBookings(restaurantId).call();
+    const bookings = await Promise.all(
+      allBookingIds.map(async (bookingId) => {
+        return await contract.methods.bookings(bookingId).call();
+      })
+    );
 
- 
+    const filteredBookings = bookings.filter(
+      (booking) => booking.date === date && Number(booking.time) === Number(time)
+    );
 
-    const dateObj = new Date(date);
-    const hour = parseInt(time, 10);
+    let totalTablesUsed = 0;
 
- 
+    filteredBookings.forEach((booking) => {
+      totalTablesUsed += calculateTablesUsed(booking.numberOfGuests);
+    });
 
-    const sameTimeSlotBookings = existingBookings.filter((booking) => {
-      const bookingDate = new Date(booking.date);
-      return (
-        booking.restaurantId === restaurantId &&
-        bookingDate.toDateString() === dateObj.toDateString() &&
-        booking.time === hour
-      );
-    });
+    const totalTables = 15;
+    const availableTables = totalTables - totalTablesUsed;
+    const tablesRequired = calculateTablesUsed(partySize);
 
- 
-
-    const totalTables = 15;
-    const tablesNeeded = calculateTablesUsed(partySize);
-    const tablesBooked = sameTimeSlotBookings.reduce(
-      (acc, booking) =>
-        acc + calculateTablesUsed(parseInt(booking.numberOfGuests)),
-      0
-    );
-    const availableTables = totalTables - tablesBooked;
-
- 
-
-    if (tablesNeeded <= availableTables) {
-      return true;
-    } else {
-      return false;
-    }
-  } catch (error) {
-    console.error("checkAvailability error:", error);
-    return false;
-  }
+    return availableTables >= tablesRequired;
+  } catch (error) {
+    console.error(error);
+  }
 };
 
- 
 
 
 // EXTRACT ALL BOOKINGS FOR ADMIN
