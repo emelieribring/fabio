@@ -1,8 +1,9 @@
-import { useState } from "react";
-import React from "react";
-import { createBooking } from "..//services/blockchain.js"
-// import { DisplayCalendar } from "../components/DisplayCalendar";
-
+import React, { useState } from "react";
+import { createBooking } from "../services/blockchain.js";
+import {
+  checkAvailability,
+  connectToBlockchain,
+} from "../services/blockchain.js";
 
 export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
@@ -10,29 +11,57 @@ export const Booking = () => {
   const [time, setTime] = useState("");
   const [partySize, setPartySize] = useState("");
   const [name, setName] = useState("");
+  const [isAvailable, setIsAvailable] = useState(null);
+  const [bookedTables, setBookedTables] = useState({});
 
-  const handleSubmit = async (event) => {
-    event.preventDefault();
+
+  const handleCheckAvailability = async () => {
+    console.log("Checking availability...");
     try {
-      const result = await createBooking(
+      const { contract } = await connectToBlockchain();
+      const available = await checkAvailability(
+        contract,
         restaurantId,
-        name,
         date,
         time,
         partySize
       );
-      console.log("Booking created:", result);
+      setIsAvailable(available);
     } catch (error) {
       console.error(error);
     }
   };
+
+  const handleSubmit = async (event) => {
+  event.preventDefault();
+  try {
+    const result = await createBooking(
+      restaurantId,
+      name,
+      date,
+      time,
+      partySize
+    );
+    console.log("Booking created:", result);
+
+    // Update bookedTables state
+    const newBookedTables = {
+      ...bookedTables,
+      [time]: (bookedTables[time] || 0) + parseInt(partySize)
+    };
+    setBookedTables(newBookedTables);
+  } catch (error) {
+    console.error(error);
+  }
+};
+
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     if (name === "restaurantId") {
       setRestaurantId(value);
     } else if (name === "name") {
-        setName(value);
+      setName(value);
     } else if (name === "date") {
       setDate(value);
     } else if (name === "time") {
@@ -41,9 +70,6 @@ export const Booking = () => {
       setPartySize(value);
     }
   };
-
-// I took away the calendar for now. To check later
-//  <div id="calendar"><DisplayCalendar /></div>
 
   return (
     <div>
@@ -94,7 +120,17 @@ export const Booking = () => {
             onChange={handleInputChange}
           />
         </div>
-        <button type="submit">Book a table</button>
+        <button type="button" onClick={handleCheckAvailability}>
+          Check availability
+        </button>
+        {isAvailable === null ? null : isAvailable ? (
+          <p>Table available!</p>
+        ) : (
+          <p>Sorry, no tables available for that date/time and party size.</p>
+        )}
+        <button type="submit" disabled={isAvailable === null || !isAvailable}>
+          Book a table
+        </button>
       </form>
     </div>
   );

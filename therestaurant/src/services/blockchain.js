@@ -50,7 +50,7 @@ export const getContract = async (web3) => {
   );
 };
 
-// CREATE RESTAURANT 
+// CREATE RESTAURANT
 export const createRestaurant = async (web3, name) => {
   if (!name) {
     console.error("Invalid restaurant name.");
@@ -87,30 +87,87 @@ export const createRestaurant = async (web3, name) => {
   }
 };
 
-//create booking
+// CREATE BOOKING
+export const createBooking = async (
+  restaurantId,
+  name,
+  date,
+  time,
+  partySize
+) => {
+  const web3 = await getWeb3();
+  const accounts = await web3.eth.getAccounts();
+  const contract = await getContract(web3);
 
-  export const createBooking = async (restaurantId, name, date, time, partySize) => {
+  try {
+    const result = await contract.methods
+      .createBooking(
+        partySize,
+        name,
+        date, // date (in Unix timestamp format)
+        time, // time (in hours, from 0 to 23)
+        restaurantId
+      )
+      .send({ from: accounts[0] });
 
-    
-    const web3 = await getWeb3();
-    const accounts = await web3.eth.getAccounts();
-    const contract = await getContract(web3);
+    console.log(
+      `Booking created with transaction hash: ${result.transactionHash}. Time: ${time}. Party size: ${partySize}`
+    );
+    return result.transactionHash;
+  } catch (error) {
+    console.error(error);
+  }
+};
 
-    try {
-        const result = await contract.methods.createBooking(
-          restaurantId,
-          name,
-          date, // date (in Unix timestamp format)
-          time, // time (in hours, from 0 to 23)
-          partySize // party size
-        ).send({ from: accounts[0] })
-        .once("receipt", async (receipt) => {
-          console.log(receipt);
-        })
-        console.log(`Booking created with transaction hash: ${result.transactionHash}`, createBooking);
-      } catch (error) {
-        console.error(error);
-      }
-  };
+// CHECK TABLE AVAILABILITY BEFORE ENABLING BOOKING
+const calculateTablesUsed = (partySize) => {
+  return Math.ceil(partySize / 6);
+};
 
+export const checkAvailability = async (
+  contract,
+  restaurantId,
+  date,
+  time,
+  partySize
+) => {
+  try {
+    const restaurant = await contract.methods.restaurants(restaurantId).call();
+    const bookingIds = restaurant.bookingIds;
+    const existingBookings = bookingIds
+      ? await Promise.all(
+          bookingIds.map((id) => contract.methods.bookings(id).call())
+        )
+      : [];
 
+    const dateObj = new Date(date);
+    const hour = parseInt(time, 10);
+
+    const sameTimeSlotBookings = existingBookings.filter((booking) => {
+      const bookingDate = new Date(booking.date);
+      return (
+        booking.restaurantId === restaurantId &&
+        bookingDate.toDateString() === dateObj.toDateString() &&
+        booking.time === hour
+      );
+    });
+
+    const totalTables = 15;
+    const tablesNeeded = calculateTablesUsed(partySize);
+    const tablesBooked = sameTimeSlotBookings.reduce(
+      (acc, booking) =>
+        acc + calculateTablesUsed(parseInt(booking.numberOfGuests)),
+      0
+    );
+    const availableTables = totalTables - tablesBooked;
+
+    if (tablesNeeded <= availableTables) {
+      return true;
+    } else {
+      return false;
+    }
+  } catch (error) {
+    console.error("checkAvailability error:", error);
+    return false;
+  }
+};
