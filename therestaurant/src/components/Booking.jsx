@@ -5,6 +5,11 @@ import {
   connectToBlockchain,
 } from "../services/blockchain.js";
 
+const timeSlots = [
+  { id: 1, label: "18:00 - 21:00", start: 1800, end: 2100 },
+  { id: 2, label: "21:00 - 24:00", start: 2100, end: 2400 },
+];
+
 export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
@@ -21,18 +26,32 @@ export const Booking = () => {
     console.log("Checking availability...");
     try {
       const { contract } = await connectToBlockchain();
+      const selectedTimeSlot = timeSlots.find(
+        (slot) => String(slot.start) === time
+      );
       const available = await checkAvailability(
         contract,
         restaurantId,
         date,
-        time,
+        selectedTimeSlot.start,
         partySize
       );
       setIsAvailable(available);
+      if (!available) {
+const message = `No tables available for ${partySize} ${
+  partySize > 1 ? "people" : "person"
+} at ${time}. Please select another date.`;
+console.log(message);
+console.log(message);
+
+
+      }
     } catch (error) {
       console.error(error);
     }
   };
+
+
 
   const handleSubmit = async (event) => {
   event.preventDefault();
@@ -49,12 +68,6 @@ export const Booking = () => {
     console.log("Booking created:", result);
     return result;
     
-    // Update bookedTables state -- buggy!
-    const newBookedTables = {
-      ...bookedTables,
-      [time]: (bookedTables[time] || 0) + parseInt(partySize)
-    };
-    setBookedTables(newBookedTables);
   } catch (error) {
     console.error(error);
   }
@@ -127,12 +140,14 @@ export const Booking = () => {
         </div>
         <div>
           <label htmlFor="time">Time</label>
-          <input
-            type="text"
-            name="time"
-            value={time}
-            onChange={handleInputChange}
-          />
+          <select name="time" value={time} onChange={handleInputChange}>
+            <option value="">Select time slot</option>
+            {timeSlots.map((slot) => (
+              <option key={slot.id} value={String(slot.start)}>
+                {slot.label}
+              </option>
+            ))}
+          </select>
         </div>
         <div>
           <label htmlFor="partySize">Party size</label>
@@ -158,7 +173,11 @@ export const Booking = () => {
         {isAvailable === null ? null : isAvailable ? (
           <p>Table available!</p>
         ) : (
-          <p>Sorry, no tables available for that date/time and party size.</p>
+          <p>
+            No tables available for {partySize}{" "}
+            {partySize > 1 ? "people" : "person"} at {time}. Please select
+            another date.
+          </p>
         )}
         <button
           type="submit"

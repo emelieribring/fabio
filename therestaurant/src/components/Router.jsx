@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import { Contact } from "./Contact";
 import { Layout } from "./Layout";
 import { Menu } from "./Menu";
+import { Login } from "./Login";
 import App from "../App";
 import { Booking } from "./Booking";
 import { AdminPanel } from "./AdminPanel";
@@ -28,6 +29,10 @@ export const router = createBrowserRouter([
             {
                 path:"/contact", //http://localhost:3000/contact
                 element: <Contact/>
+            },
+            {
+                path:"/login", //http://localhost:3000/admin
+                element: <Login/>
             },
             {
                 path:"/admin", //http://localhost:3000/admin

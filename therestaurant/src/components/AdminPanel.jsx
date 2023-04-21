@@ -1,12 +1,24 @@
-import { LogoutBtn } from "./LogoutBtn"
+import { LogoutBtn } from "./LogoutBtn";
+import { DisplayBookings } from "./DisplayBookings";
+import React, { useState } from "react";
 
-//show all bookings /delete/edit/add
 export const AdminPanel = () => {
-    return (<>
-    <p>--------------------------------------</p>
-    <form>add booking</form>
-  
-    <li>show all bookings /delete/edit/add </li> 
-    <LogoutBtn/>
-    </>)
-} 
+  const [displayBookings, setDisplayBookings] = useState(false);
+  const handleDisplayBookings = () => {
+    setDisplayBookings(!displayBookings);
+  };
+
+  return (
+    <>
+      <p>--------------------------------------</p>
+      <form>add booking</form>
+
+      <li>
+        <button onClick={handleDisplayBookings}>Show all bookings</button>
+      </li>
+      <LogoutBtn />
+
+      {displayBookings && <DisplayBookings />}
+    </>
+  );
+};
