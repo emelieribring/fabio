@@ -84,13 +84,14 @@ export const Booking = () => {
         );
         console.log("Booking created:", result);
       }
+      setIsAvailable(null); // reset!
       return result;
     } catch (error) {
       console.error(error);
     }
   };
 
-  const handleInputChange = (event) => {
+  const handleInputChange = async (event) => {
     const { name, value } = event.target;
     if (name === "restaurantId") {
       setRestaurantId(value);
@@ -102,6 +103,35 @@ export const Booking = () => {
       setTime(value);
     } else if (name === "partySize") {
       setPartySize(value);
+
+      if (value === "0") {
+        if (!gdprAccepted) {
+          alert("Please accept GDPR before booking.");
+          return;
+        } else {
+          console.log(
+            "Hi, Sebastian! You're so welcome. No worries. We book you in!"
+          );
+          setIsAvailable(true);
+        }
+      } else {
+        // check availability for new party size
+        const contract = (await connectToBlockchain()).contract;
+        const available = await checkAvailability(
+          contract,
+          restaurantId,
+          date,
+          parseInt(time),
+          value
+        );
+        setIsAvailable(available);
+        if (!available) {
+          const message = `No tables available for ${value} ${
+            value > 1 ? "people" : "person"
+          } at ${time}. Please select another date.`;
+          console.log(message);
+        }
+      }
     }
   };
 
@@ -188,24 +218,28 @@ export const Booking = () => {
           Check availability
         </button>
         {isAvailable === null ? null : isAvailable ? (
-          <p>Table available!</p>
+          partySize === "0" ? (
+            <p>Hej Sebastian! Du är så välkommen!</p>
+          ) : (
+            <p>Table available!</p>
+          )
         ) : (
           <p>
-            {partySize == 0
+            {partySize === "0"
               ? "Hej Sebastian! Du är så välkommen!"
-              : isAvailable
-              ? "Table available!"
               : `No tables available for ${partySize} ${
                   partySize > 1 ? "people" : "person"
                 } at ${time}. Please select another date.`}
           </p>
         )}
+
         <button
           type="submit"
           disabled={
-            gdprAccepted &&
-            (isAvailable === null || !isAvailable) &&
-            partySize !== 0
+            !gdprAccepted ||
+            isAvailable === null ||
+            !isAvailable ||
+            (partySize !== "0" && bookedTables[time] >= partySize)
           }
         >
           Book a table
