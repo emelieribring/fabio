@@ -11,9 +11,11 @@ export const Booking = () => {
   const [time, setTime] = useState("");
   const [partySize, setPartySize] = useState("");
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [isAvailable, setIsAvailable] = useState(null);
   const [bookedTables, setBookedTables] = useState({});
-
+  const [gdprAccepted, setGdprAccepted] = useState(false);
 
   const handleCheckAvailability = async () => {
     console.log("Checking availability...");
@@ -38,13 +40,15 @@ export const Booking = () => {
     const result = await createBooking(
       restaurantId,
       name,
+      email,
+      phoneNumber,
       date,
       time,
       partySize
     );
     console.log("Booking created:", result);
 
-    // Update bookedTables state
+    // Update bookedTables state -- buggy!
     const newBookedTables = {
       ...bookedTables,
       [time]: (bookedTables[time] || 0) + parseInt(partySize)
@@ -54,7 +58,6 @@ export const Booking = () => {
     console.error(error);
   }
 };
-
 
   const handleInputChange = (event) => {
     const { name, value } = event.target;
@@ -94,6 +97,25 @@ export const Booking = () => {
           />
         </div>
         <div>
+          <label htmlFor="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+          />
+        </div>
+        <div>
+          <label htmlFor="phoneNumber">Phone number</label>
+          <input
+            type="text"
+            name="phoneNumber"
+            value={phoneNumber}
+            onChange={(event) => setPhoneNumber(event.target.value)}
+          />
+        </div>
+
+        <div>
           <label htmlFor="date">Date</label>
           <input
             type="text"
@@ -120,6 +142,15 @@ export const Booking = () => {
             onChange={handleInputChange}
           />
         </div>
+        <div>
+          <input
+            type="checkbox"
+            name="gdprAccepted"
+            checked={gdprAccepted}
+            onChange={(event) => setGdprAccepted(event.target.checked)}
+          />
+          <label htmlFor="gdprAccepted">I accept the GDPR policy</label>
+        </div>
         <button type="button" onClick={handleCheckAvailability}>
           Check availability
         </button>
@@ -128,7 +159,10 @@ export const Booking = () => {
         ) : (
           <p>Sorry, no tables available for that date/time and party size.</p>
         )}
-        <button type="submit" disabled={isAvailable === null || !isAvailable}>
+        <button
+          type="submit"
+          disabled={isAvailable === null || !isAvailable || !gdprAccepted}
+        >
           Book a table
         </button>
       </form>

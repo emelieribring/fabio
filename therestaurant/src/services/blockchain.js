@@ -91,6 +91,8 @@ export const createRestaurant = async (web3, name) => {
 export const createBooking = async (
   restaurantId,
   name,
+  email,
+  phoneNumber,
   date,
   time,
   partySize
