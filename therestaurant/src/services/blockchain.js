@@ -264,3 +264,26 @@ try {
         console.error(error);
       }
 }
+//EDIT BOOKING
+export const editBooking = async (id, numberOfGuests, name, date, time) =>{
+const web3 = await getWeb3();
+   const accounts = await web3.eth.getAccounts();
+   const contract = await getContract(web3);
+    try {
+    const result = await contract.methods
+                .editBooking(
+                    id,
+                    numberOfGuests,
+                    name,
+                    date, // date (in Unix timestamp format)
+                    time, // time (in hours, from 0 to 23)
+            )
+          .send({ from: accounts[0] });
+        console.log( result)
+        return result;
+      } catch (error) {
+        console.error(error);
+      }
+}
+      
+     
