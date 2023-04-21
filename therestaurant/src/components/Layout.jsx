@@ -14,7 +14,6 @@ export const Layout = () => {
     </header>
     <main> 
         {/* <Blockchain/> */}
-        <HomePage></HomePage>
         <Outlet/>
     </main>
     <footer >
