@@ -3,18 +3,18 @@ import Blockchain from './Blockchain';
 import { Navigation } from './Navigation';
 import { Login } from './Login';
 import './Layout.css';
-
+import HomePage from './HomePage';
 
 export const Layout = () => {
    
 
     return (<>
     <header>
-        <Login/> 
-        <Navigation/>
+
     </header>
     <main> 
         {/* <Blockchain/> */}
+        <HomePage></HomePage>
         <Outlet/>
     </main>
     <footer >
