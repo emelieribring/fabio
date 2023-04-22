@@ -12,7 +12,6 @@ export const Layout = () => {
     <header>
     </header>
     <main> 
-        
         <Outlet/>
     </main>
     <footer >
