@@ -26,18 +26,28 @@ export const BookingsManager = () => {
     return bookings.filter((booking) => booking.id !== id);
   };
 
-  const handleDeleteBooking = (id) => {
-    deleteBooking(id);
-    const updatedBookings = filterOutBooking(bookings, id);
-    setBookings(updatedBookings);
+  const handleDeleteBooking = async (id) => {
+    try {
+      await deleteBooking(id);
+      const updatedBookings = filterOutBooking(bookings, id);
+      setBookings(updatedBookings);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
-  const DeleteBtn = (id) => {
-    const handleClick = () => {
-      handleDeleteBooking(id);
+  const DeleteBtn = ({ id, handleDeleteBooking }) => {
+    const handleClick = async () => {
+      try {
+        await handleDeleteBooking(id);
+      } catch (error) {
+        console.error(error);
+      }
     };
+
     return <button onClick={handleClick}>delete</button>;
   };
+
 
   return (
     <table>
@@ -45,12 +55,17 @@ export const BookingsManager = () => {
         <tr>
           <th>ID</th>
           <th>Date</th>
+          <th>Name</th>
           <th>Party size</th>
           <th>Time</th>
           <th>Action</th>
         </tr>
       </thead>
-      <ShowBookings bookings={bookings} DeleteBtn={DeleteBtn} />
+      <ShowBookings
+        bookings={bookings}
+        DeleteBtn={DeleteBtn}
+        handleDeleteBooking={handleDeleteBooking}
+      />
     </table>
   );
 };
