@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { connectToBlockchain, getBookings } from "../services/blockchain.js";
 import { deleteBooking } from "../services/blockchain"
+import { ShowBookings } from "./ShowBookings.jsx";
+
 
 
 export const DisplayBookings = () => {
@@ -42,17 +44,7 @@ export const DisplayBookings = () => {
           <th>Time</th>
         </tr>
       </thead>
-      <tbody>
-      {bookings.map((booking) => ( 
-      <tr key={booking.id}>
-      <td>{new Date(booking.date).toLocaleDateString()}</td>
-      <td>{booking.numberOfGuests}</td>
-      <td>{booking.time}:00</td>
-      <td><DeleteBtn id={booking.id}/></td>
-      </tr>
-      ))
-    }
-      </tbody>
+      <ShowBookings bookings={bookings} DeleteBtn={DeleteBtn}/>
     </table>
   );
 }
