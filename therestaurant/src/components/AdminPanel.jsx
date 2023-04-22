@@ -1,5 +1,5 @@
 import { LogoutBtn } from "./LogoutBtn";
-import { DisplayBookings } from "./DisplayBookings";
+import { BookingsManager } from "./BookingsManager";
 // import React, { useEffect, useState } from "react";
 
 export const AdminPanel = () => {
@@ -7,7 +7,6 @@ export const AdminPanel = () => {
   // const handleDisplayBookings = () => {
   //   setDisplayBookings(!displayBookings);
   //};
-  
 
   return (
     <>
@@ -19,7 +18,7 @@ export const AdminPanel = () => {
       </li>
       <LogoutBtn />
 
-      <DisplayBookings/>
+      <BookingsManager />
     </>
   );
 };
