@@ -1,3 +1,5 @@
+import { EditBooking } from "./EditBooking";
+
 export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
   const filteredBookings = bookings.filter((booking) => booking.id !== "0");
 
@@ -25,6 +27,7 @@ export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
               phone={booking.phone}
               handleDeleteBooking={handleDeleteBooking}
             />
+            <EditBooking bookings={filteredBookings}/>
           </td>
         </tr>
       ))}
