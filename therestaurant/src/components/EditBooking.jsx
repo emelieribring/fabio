@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { editBooking } from "../services/blockchain";
+import "./EditBooking.css"
 
 
 export const EditBooking = (booking) => {
@@ -63,7 +64,7 @@ const handleChange = async (event) => {
     </form>
 
     {showForm && (
-           <div>
+           
            <form >
              <div>
                <label htmlFor="name">Name</label>
@@ -72,6 +73,7 @@ const handleChange = async (event) => {
                  name="name"
                  value={name}
                  onChange={handleChange}
+                 className='editInput'
                />
              </div>
              <div>
@@ -81,6 +83,7 @@ const handleChange = async (event) => {
                  name="date"
                  value={date}
                  onChange={handleChange}
+                 className='editInput'
                />
              </div>
              <div>
@@ -103,11 +106,12 @@ const handleChange = async (event) => {
                  name="numberOfGuests"
                  value={numberOfGuests}
                  onChange={handleChange}
+                 className='editInput'
                />
              </div>
              <button onClick={handleSubmit}>Save</button>
          </form>
-         </div>
+         
     )}
   </div>
 )
