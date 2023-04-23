@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { editBooking } from "../services/blockchain";
 import "./EditBooking.css"
+import { ShowBookings } from './ShowBookings';
 
 
-export const EditBooking = (booking) => {
-
-  //const [editedBooking, setEditedBooking] = useState(booking.bookings[0].id, booking.bookings[0].date, booking.bookings[0].time, booking.bookings[0].numberOfGuests, booking.bookings[0].name)
+export const EditBooking = ({bookings, booking}) => {
+ 
+  const [editedBookings, setBookings] = useState([bookings]);
+  const [editedBooking, setEditedBooking] = useState([booking])
   const [showForm, setShowForm] = useState(false);
-  const [date, setDate] = useState(booking.bookings[0].date);
-  const [time, setTime] = useState(booking.bookings[0].time);
-  const [numberOfGuests, setNumberOfGuests] = useState(booking.bookings[0].numberOfGuests);
-  const [name, setName] = useState(booking.bookings[0].name);
+  const [date, setDate] = useState(booking.date);
+  const [time, setTime] = useState(booking.time);
+  const [numberOfGuests, setNumberOfGuests] = useState(booking.numberOfGuests);
+  const [name, setName] = useState(booking.name);
   
 
   const timeSlots = [
@@ -22,14 +24,16 @@ export const EditBooking = (booking) => {
       event.preventDefault();
       try {
         
-        let result = await editBooking(booking.bookings[0].id, numberOfGuests, name, date, time);
+        let result = await editBooking(booking.id, numberOfGuests, name, date, time);
         console.log(result)
         return result;
        
       } catch (error) {
         console.error(error);
       }
-      //setEditedBooking(booking.bookings[0].id, numberOfGuests, name, date, time);
+      setEditedBooking(...editedBooking, booking.id, numberOfGuests, name, date, time)
+      setBookings([...editedBookings, editedBooking]);
+      ShowBookings(editedBookings);
     };
 
 const handleChange = async (event) => {
@@ -59,6 +63,7 @@ const handleChange = async (event) => {
     setShowForm(!showForm);
   }
 
+console.log(editedBookings)
   return (
     <div>
     <form>
