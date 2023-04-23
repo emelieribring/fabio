@@ -1,4 +1,4 @@
-.passwInput{
+#passwInput{
     margin-left: 5px;
 }
 label{
@@ -13,10 +13,21 @@ input{
     border: none;
     width: 70px;
     padding: 5px;
-    margin-top: 15px;
+    margin-top: 10px;
     border-radius: 5px;
 }
-.userInput{
+#userInput{
     margin-top: 4px;
+}
+.hasError{
+    background-color: rgb(207, 157, 157);
+}
+.hasErrorText{
+    
+    color: rgb(138, 48, 48);
+    margin-top: -2px;
+    margin-left: 80px;
+    margin-bottom: -1px;
+    font-size: 12px;
 }
 
