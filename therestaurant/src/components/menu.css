@@ -1,0 +1,15 @@
+.imgDiv{
+    background-image: url(maninwhite.png);
+    width: 400px;
+    height: 400px;
+    position: absolute;
+    top: 72.5%;
+    left: 7%;
+}
+
+@media only screen and (min-width: 768px) {
+
+    .imgDiv{
+        width: 400px;
+    }
+}

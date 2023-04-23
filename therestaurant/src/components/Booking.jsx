@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { createBooking } from "../services/blockchain.js";
+import './Booking.css';
 import {
   checkAvailability,
   connectToBlockchain,
@@ -9,6 +10,7 @@ const timeSlots = [
   { id: 1, label: "18:00 - 21:00", start: 1800, end: 2100 },
   { id: 2, label: "21:00 - 24:00", start: 2100, end: 2400 },
 ];
+
 
 export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
@@ -89,7 +91,7 @@ console.log(message);
   };
 
   return (
-    <div>
+    <div className="bookingDiv">
       <h1>Book a table</h1>
       <form onSubmit={handleSubmit}>
         <div>
