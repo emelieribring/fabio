@@ -6,8 +6,8 @@ import { ShowBookings } from './ShowBookings';
 
 export const EditBooking = ({bookings, booking}) => {
  
-  const [editedBookings, setBookings] = useState([bookings]);
-  const [editedBooking, setEditedBooking] = useState([booking])
+  const [editedBookings, setBookings] = useState(bookings);
+  const [editedBooking, setEditedBooking] = useState(booking.id ,booking.numberOfGuests, booking.name, booking.date, booking.time)
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
@@ -22,18 +22,21 @@ export const EditBooking = ({bookings, booking}) => {
   
   const handleSubmit = async (event) => {
       event.preventDefault();
+      setEditedBooking(...editedBooking, booking.id, numberOfGuests, name, date, time)
+      setBookings(...editedBookings, editedBooking);
+      console.log(editedBookings, "HEEEEJ");
       try {
         
         let result = await editBooking(booking.id, numberOfGuests, name, date, time);
         console.log(result)
+        ShowBookings(editedBookings);
         return result;
        
       } catch (error) {
         console.error(error);
       }
-      setEditedBooking(...editedBooking, booking.id, numberOfGuests, name, date, time)
-      setBookings([...editedBookings, editedBooking]);
-      ShowBookings(editedBookings);
+      
+      
     };
 
 const handleChange = async (event) => {

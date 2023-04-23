@@ -2,7 +2,7 @@ import { EditBooking } from "./EditBooking";
 
 export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
   
-  console.log(bookings);
+  console.log(bookings + "SHOWBOOKINGS");
   
   const filteredBookings = bookings.filter((booking) => booking.id !== "0");
 
