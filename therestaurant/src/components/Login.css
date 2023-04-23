@@ -1,0 +1,22 @@
+.passwInput{
+    margin-left: 5px;
+}
+label{
+    color: white;
+}
+input{
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border: none;
+}
+.loginBtn{
+    border: none;
+    width: 70px;
+    padding: 5px;
+    margin-top: 15px;
+    border-radius: 5px;
+}
+.userInput{
+    margin-top: 4px;
+}
+

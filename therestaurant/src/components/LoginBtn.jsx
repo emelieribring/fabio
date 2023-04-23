@@ -13,7 +13,7 @@ export const LoginBtn = (user) => {
     }
     
     return (
-      <button onClick={handleClick}>
+      <button onClick={handleClick} className="loginBtn">
         Login
       </button>)
 
