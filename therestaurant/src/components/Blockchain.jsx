@@ -1,14 +1,11 @@
 import React, { useState, useEffect } from "react";
-import { Booking } from "./Booking";
 import {
-  getWeb3,
-  getContract,
   createRestaurant,
-  getLastRestaurant,
   connectToBlockchain,
 } from "../services/blockchain";
 
-const Blockchain = () => {
+
+export const Blockchain = () => {
   const [web3, setWeb3] = useState(null);
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -54,7 +51,9 @@ const Blockchain = () => {
   return (
     <div>
       <p>Smart contract address: {contract.options.address}</p>
-      <p>Blockchain component works!</p>
+      <strong>
+        <p>Create restaurant</p>
+      </strong>
       <input
         type="text"
         placeholder="Enter restaurant name"
@@ -66,9 +65,8 @@ const Blockchain = () => {
           Last restaurant created: {restaurantName} (ID: {restaurantId})
         </p>
       )}
+
     </div>
   );
 
 };
-
-export default Blockchain;

@@ -4,6 +4,7 @@ import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
+import { Blockchain } from "./Blockchain";
 
 const timeSlots = [
   { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
@@ -180,6 +181,7 @@ export const Booking = () => {
 
   return (
     <div>
+      <Blockchain />
       <h1>Book a table</h1>
       <form onSubmit={handleSubmit}>
         <div>

@@ -1,24 +1,21 @@
 import { LogoutBtn } from "./LogoutBtn";
 import { BookingsManager } from "./BookingsManager";
-// import React, { useEffect, useState } from "react";
+import { Blockchain } from "./Blockchain";
 
 export const AdminPanel = () => {
-  // const [displayBookings, setDisplayBookings] = useState(false);
-  // const handleDisplayBookings = () => {
-  //   setDisplayBookings(!displayBookings);
-  //};
+  const handleLogout = () => {
+  
+  };
 
   return (
     <>
       <p>--------------------------------------</p>
-      <form>add booking</form>
-
-      <li>
-        {/* <button onClick={handleDisplayBookings}>Show all bookings</button> */}
-      </li>
-      <LogoutBtn />
-
+      <Blockchain />
+      <strong>
+        <p>List all bookings</p>
+      </strong>
       <BookingsManager />
+      <LogoutBtn handleLogout={handleLogout} />
     </>
   );
 };
