@@ -5,6 +5,7 @@ import "./EditBooking.css"
 
 export const EditBooking = (booking) => {
 
+  //const [editedBooking, setEditedBooking] = useState(booking.bookings[0].id, booking.bookings[0].date, booking.bookings[0].time, booking.bookings[0].numberOfGuests, booking.bookings[0].name)
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.bookings[0].date);
   const [time, setTime] = useState(booking.bookings[0].time);
@@ -21,13 +22,14 @@ export const EditBooking = (booking) => {
       event.preventDefault();
       try {
         
-        let result = await editBooking(booking.id, numberOfGuests, name, date, time);
+        let result = await editBooking(booking.bookings[0].id, numberOfGuests, name, date, time);
         console.log(result)
         return result;
        
       } catch (error) {
         console.error(error);
       }
+      //setEditedBooking(booking.bookings[0].id, numberOfGuests, name, date, time);
     };
 
 const handleChange = async (event) => {

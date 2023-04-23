@@ -1,6 +1,7 @@
 import { EditBooking } from "./EditBooking";
 
 export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
+  
   const filteredBookings = bookings.filter((booking) => booking.id !== "0");
 
 
@@ -17,7 +18,6 @@ export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
               .toString()
               .padStart(4, "0")
               .replace(/(\d{2})(\d{2})/, "$1:$2")}
-            :00
           </td>
           <td>
             <DeleteBtn
