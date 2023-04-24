@@ -1,7 +1,7 @@
 import React, { useState, useCallback, useEffect } from "react";
 import "./EditBooking.css";
 import { CheckAvailability } from "./CheckAvailability";
-import {timeSlots} from "./Booking"; // instead of hard-coding at two different locations
+// import {timeSlots} from "./Booking"; // instead of hard-coding at two different locations
 
 // custom Hook for debounce
 function useDebounce(value, delay) {
@@ -38,10 +38,10 @@ export const EditBooking = ({ handleEdit, booking }) => {
     setName(debouncedName);
   }, [debouncedName]);
 
-  /* const timeSlots = [
+  const timeSlots = [
     { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
     { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
-  ]; */
+  ];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
