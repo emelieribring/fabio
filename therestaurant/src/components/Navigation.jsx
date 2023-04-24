@@ -1,15 +1,15 @@
 import './Navigation.css'
 import { NavLink } from "react-router-dom"
 
-export const Navigation = ( ) => {
+export const Navigation = ({ setIsOpen }) => {
 
     return (<>
         <nav>
             <ul>
-                <li><NavLink to={"/"}>Home</NavLink></li>
-                <li><NavLink to={"/booking"}>Booking</NavLink></li>
-                <li><NavLink to={"/menu"}>Menu</NavLink></li>
-                <li><NavLink to={"/contact"}>Contact</NavLink></li>
+                <li><NavLink to={"/"} onClick={() => setIsOpen(false)}>Home</NavLink></li>
+                <li><NavLink to={"/booking"} onClick={() => setIsOpen(false)}>Booking</NavLink></li>
+                <li><NavLink to={"/menu"} onClick={() => setIsOpen(false)}>Menu</NavLink></li>
+                <li><NavLink to={"/contact"} onClick={() => setIsOpen(false)}>Contact</NavLink></li>
             </ul>
         </nav>     
         </>
