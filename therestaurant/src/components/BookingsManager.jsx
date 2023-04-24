@@ -17,7 +17,7 @@ export const BookingsManager = () => {
           console.error(e);
       }
     })();
-    ShowBookings(bookings);
+    //ShowBookings(bookings);
   }, []);
     
 
@@ -52,7 +52,7 @@ export const BookingsManager = () => {
     try {
       let result = await editBooking(id, numberOfGuests, name, date, time);
       console.log(result);
-      fetchBookings();
+      //fetchBookings();
       return result;
     } catch (error) {
       console.error(error);

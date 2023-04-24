@@ -9,7 +9,6 @@ const StyledHamburgMenu = styled.div`
     border: none;
     cursor: pointer;
     position: absolute;
-    margin-top: 5px;
     right:20px;
     z-index: 2;
     color: #fff;
@@ -63,7 +62,7 @@ function HamburgMenu() {
     <StyledHamburgMenu>
     <div>
       <button onClick={() => setIsOpen(!isOpen)}>☰</button>
-      {isOpen && (<Navigation></Navigation>)}
+      {isOpen && (<Navigation setIsOpen={setIsOpen}/>)}
     </div>
     </StyledHamburgMenu>
   );

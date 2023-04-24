@@ -9,7 +9,6 @@ export const AdminPanel = () => {
 
   return (
     <>
-      <p>--------------------------------------</p>
       <Blockchain />
       <strong>
         <p>List all bookings</p>
