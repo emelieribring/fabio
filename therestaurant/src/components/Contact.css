@@ -12,7 +12,11 @@
     background-size: cover;
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("fancyRestaurantTwo.png"); 
     background-position: 80% 60%;
+    margin: 20px;
+    opacity: 70%;
+    border: 1px solid #fffff2;
     filter: blur(3px);
+
 }
 
 .Email{ 
