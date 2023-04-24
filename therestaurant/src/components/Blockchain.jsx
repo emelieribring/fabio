@@ -1,9 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  createRestaurant,
-  connectToBlockchain,
-} from "../services/blockchain";
-
+import { createRestaurant, connectToBlockchain } from "../services/blockchain";
 
 export const Blockchain = () => {
   const [web3, setWeb3] = useState(null);
@@ -13,7 +9,7 @@ export const Blockchain = () => {
   const [restaurantId, setRestaurantId] = useState(null);
   const [restaurantName, setRestaurantName] = useState("");
 
-// CREATE RESTAURANT
+  // CREATE RESTAURANT
   const handleCreateRestaurant = async () => {
     try {
       const result = await createRestaurant(web3, name);
@@ -30,19 +26,18 @@ export const Blockchain = () => {
     }
   };
 
-
-// CONNECT TO BLOCKCHAIN
- useEffect(() => {
-   async function init() {
-     const result = await connectToBlockchain();
-     if (result) {
-       setWeb3(result.web3);
-       setContract(result.contract);
-     }
-     setLoading(false);
-   }
-   init();
- }, []);
+  // CONNECT TO BLOCKCHAIN
+  useEffect(() => {
+    async function init() {
+      const result = await connectToBlockchain();
+      if (result) {
+        setWeb3(result.web3);
+        setContract(result.contract);
+      }
+      setLoading(false);
+    }
+    init();
+  }, []);
 
   if (loading) {
     return <p>Loading...</p>;
@@ -65,8 +60,6 @@ export const Blockchain = () => {
           Last restaurant created: {restaurantName} (ID: {restaurantId})
         </p>
       )}
-
     </div>
   );
-
 };
