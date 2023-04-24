@@ -1,301 +1,109 @@
 import React, { useState } from "react";
-import { createBooking } from "../services/blockchain.js";
-import {
-  checkAvailability,
-  connectToBlockchain,
-} from "../services/blockchain.js";
-import { Blockchain } from "./Blockchain";
-
-const timeSlots = [
-  { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
-  { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
-];
+import { BeginBooking } from "./BeginBooking";
+import { CheckoutForm } from "./CheckoutForm";
+import { CheckAvailability } from "./CheckAvailability";
+import { FinishBooking } from "./FinishBooking";
 
 export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [partySize, setPartySize] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phoneNumber, setPhoneNumber] = useState("");
   const [isAvailable, setIsAvailable] = useState(null);
-  const [bookedTables, setBookedTables] = useState({});
-  const [gdprAccepted, setGdprAccepted] = useState(false);
-  const [bookingSuccessMessage, setBookingSuccessMessage] = useState("");
-  const [bookingMessage, setBookingMessage] = useState("");
+  const [bookingComplete, setBookingComplete] = useState(false);
+  const [bookingMessage, setBookingMessage] = useState(null);
 
-  const isFormValid = () => {
-    return (
-      restaurantId &&
-      date &&
-      time &&
-      partySize &&
-      name &&
-      email &&
-      phoneNumber &&
-      gdprAccepted
-    );
-  };
+  const timeSlots = [
+    { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
+    { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
+  ];
 
-  const handleCheckAvailability = async () => {
-    if (!isFormValid()) {
-      console.error("Please fill in all required fields.");
-      return;
-    }
-    console.log("Checking availability...");
-    try {
-      const { contract } = await connectToBlockchain();
-      const selectedTimeSlot = timeSlots.find(
-        (slot) => String(slot.start) === time
-      );
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
 
-      if (!selectedTimeSlot) {
-        console.log("Please select a valid time slot.");
-        return;
-      }
-
-      if (partySize === "0") {
-        console.log(
-          "Hi, Sebastian! You're so welcome. No worries. We book you in!"
-        );
-        setIsAvailable(true);
-      } else {
-        const available = await checkAvailability(
-          contract,
-          restaurantId,
-          date,
-          selectedTimeSlot.start,
-          partySize
-        );
-        setIsAvailable(available);
-        if (!available) {
-          const formattedTime = `${time.slice(0, 2)}:${time.slice(2)}`;
-          const message = `No tables available for ${partySize} ${
-            partySize > 1 ? "people" : "person"
-          } at ${formattedTime}. Please select another date.`;
-          console.log(message);
+    switch (name) {
+      case "restaurantId":
+        setRestaurantId(value);
+        setBookingComplete(false); // reset bookingComplete
+        break;
+      case "date": // prevent bookings in the past
+        if (new Date(value) >= new Date().setHours(0, 0, 0, 0)) {
+          setDate(value);
+          setBookingComplete(false);
         }
-      }
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    try {
-      let result = null;
-      if (partySize === "0") {
-        result = await createBooking(
-          restaurantId,
-          "Sebastian",
-          email,
-          phoneNumber,
-          date,
-          time,
-          0
-        );
-        setBookingSuccessMessage(
-          `Hi, Sebastian! You've been booked in for precisely 0.000 spots at ${time.slice(
-            0,
-            2
-          )}:${time.slice(2)}. Better squeeze in tight and cozy up! Welcome!`
-        );
-      } else {
-        result = await createBooking(
-          restaurantId,
-          name,
-          email,
-          phoneNumber,
-          date,
-          time,
-          partySize
-        );
-        setBookingMessage(
-          `Hi! We have received your booking for ${date} and ${time.slice(
-            0,
-            2
-          )}:${time.slice(2)}. Welcome!`
-        );
-        console.log("Booking created:", result);
-      }
-      setIsAvailable(null); // reset!
-      return result;
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const handleInputChange = async (event) => {
-    const { name, value } = event.target;
-    // Reset booking message
-    setBookingMessage("");
-
-    if (name === "restaurantId") {
-      setRestaurantId(value);
-    } else if (name === "name") {
-      setName(value);
-    } else if (name === "date") {
-      setDate(value);
-    } else if (name === "time") {
-      setTime(value);
-    } else if (name === "partySize") {
-      // Prevent negative party sizes
-      if (parseInt(value) >= 0) {
+        break;
+      case "time":
+        setTime(value);
+        setBookingComplete(false);
+        break;
+      case "partySize":
         setPartySize(value);
-
-        if (value === "0") {
-          if (!gdprAccepted) {
-            alert("Please accept GDPR before booking.");
-            return;
-          } else {
-            console.log(
-              "Hi, Sebastian! You're so welcome. No worries. We book you in!"
-            );
-            setIsAvailable(true);
-          }
-        } else {
-          // check availability for new party size
-          const contract = (await connectToBlockchain()).contract;
-          const available = await checkAvailability(
-            contract,
-            restaurantId,
-            date,
-            parseInt(time),
-            value
-          );
-          setIsAvailable(available);
-          if (!available) {
-            const message = `No tables available for ${value} ${
-              value > 1 ? "people" : "person"
-            } at ${time.slice(0, 2)}:${time.slice(
-              2
-            )}. Please select another date.`;
-            console.log(message);
-          }
-        }
-      }
+        setIsAvailable(null); // reset isAvailable when partySize changes!!
+        setBookingComplete(false);
+        break;
+      default:
+        break;
     }
+  };
+
+  const handleBooking = async () => {
+    const result = FinishBooking({
+      restaurantId,
+      name: "",
+      email: "",
+      phoneNumber: "",
+      date,
+      time: parseFloat(time),
+      partySize,
+      setIsAvailable,
+      setBookingMessage,
+    });
+    setBookingComplete(true);
   };
 
   return (
     <div>
-      <Blockchain />
       <h1>Book a table</h1>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="restaurantId">Restaurant ID</label>
-          <input
-            type="text"
-            name="restaurantId"
-            value={restaurantId}
-            onChange={handleInputChange}
-          />
-        </div>
-        <div>
-          <label htmlFor="name">Name</label>
-          <input
-            type="text"
-            name="name"
-            value={name}
-            onChange={handleInputChange}
-          />
-        </div>
-        <div>
-          <label htmlFor="email">Email</label>
-          <input
-            type="email"
-            name="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-          />
-        </div>
-        <div>
-          <label htmlFor="phoneNumber">Phone number</label>
-          <input
-            type="text"
-            name="phoneNumber"
-            value={phoneNumber}
-            onChange={(event) => setPhoneNumber(event.target.value)}
-          />
-        </div>
+      <BeginBooking
+        restaurantId={restaurantId}
+        setRestaurantId={setRestaurantId}
+        date={date}
+        setDate={setDate}
+        time={time}
+        setTime={setTime}
+        timeSlots={timeSlots}
+        handleInputChange={handleInputChange}
+      />
+      <CheckAvailability
+        isAvailable={isAvailable}
+        setIsAvailable={setIsAvailable}
+        partySize={partySize}
+        time={time}
+        restaurantId={restaurantId}
+        date={date}
+        timeSlots={timeSlots}
+      />
+      {isAvailable && !bookingComplete && (
+        <>
+          <CheckoutForm />
 
-        <div>
-          <label htmlFor="date">Date</label>
-          <input
-            type="text"
-            name="date"
-            value={date}
-            onChange={handleInputChange}
+          <FinishBooking
+            restaurantId={restaurantId}
+            name=""
+            email=""
+            phoneNumber=""
+            date={date}
+            time={time}
+            partySize={partySize}
+            setIsAvailable={setIsAvailable}
+            handleBooking={handleBooking}
+            setBookingMessage={setBookingMessage}
+            setBookingComplete={setBookingComplete}
           />
-        </div>
-        <div>
-          <label htmlFor="time">Time</label>
-          <select name="time" value={time} onChange={handleInputChange}>
-            <option value="">Select time slot</option>
-            {timeSlots.map((slot) => (
-              <option key={slot.id} value={String(slot.start)}>
-                {slot.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="partySize">Party size</label>
-          <input
-            type="number"
-            min="0"
-            step="1"
-            name="partySize"
-            value={partySize}
-            onChange={handleInputChange}
-          />
-        </div>
-        <div>
-          <input
-            type="checkbox"
-            name="gdprAccepted"
-            checked={gdprAccepted}
-            onChange={(event) => setGdprAccepted(event.target.checked)}
-          />
-          <label htmlFor="gdprAccepted">I accept the GDPR policy</label>
-        </div>
-        <button type="button" onClick={handleCheckAvailability}>
-          Check availability
-        </button>
-        {isAvailable === null ? null : isAvailable ? (
-          partySize === "0" ? (
-            <p>Hej Sebastian! Du är så välkommen!</p>
-          ) : (
-            <p>Table available!</p>
-          )
-        ) : (
-          <p>
-            {partySize === "0"
-              ? "Hej Sebastian! Du är så välkommen!"
-              : `No tables available for ${partySize} ${
-                  partySize > 1 ? "people" : "person"
-                } at ${time.slice(0, 2)}:${time.slice(
-                  2
-                )}. Please select another date.`}
-          </p>
-        )}
+        </>
+      )}
 
-        <button
-          type="submit"
-          disabled={
-            !isFormValid() ||
-            !gdprAccepted ||
-            isAvailable === null ||
-            !isAvailable ||
-            (partySize !== "0" && bookedTables[time] >= partySize)
-          }
-        >
-          Book a table
-        </button>
-      </form>
-      {bookingMessage && <p>{bookingMessage}</p>}
+      {bookingComplete && <p>{bookingMessage}</p>}
     </div>
   );
 };
