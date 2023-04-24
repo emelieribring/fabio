@@ -14,16 +14,6 @@ const StyledHamburgMenu = styled.div`
     color: #fff;
   }
 
-const StyledHamburgMenu = styled.div`
-button {
-  font-size: 50px;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
-  position: absolute;
-  right:20px;
-  z-index: 2;
-}
 
 
 ul {

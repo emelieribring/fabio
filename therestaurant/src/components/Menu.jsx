@@ -1,5 +1,5 @@
 import styled from "styled-components";
-import './Menu.css';
+import './menu.css';
 
 
 const StyledMenuSide = styled.div`
