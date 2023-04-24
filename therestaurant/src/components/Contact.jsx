@@ -3,7 +3,8 @@ import './Contact.css';
 
 const StyledContactFont = styled.h1`
     font-size: 60px;
-    color: #000;
+    color: #fff;
+    top:20px;
     font-family: Kiona;
     position: relative;
     align-self: center;
@@ -13,45 +14,108 @@ const StyledContactFont = styled.h1`
     }
 `;
 
-const StyledFormDiv = styled.div`
+const StyledFormDiv = styled.form`
     position: relative;
+    left:5%;
+    width: 400px;
+    height: 370px;
     top: 2%;
-    left: 28.5%;
-    width: 800px;
-    height: 200px;
     display: flex;
     flex-direction: column;
+    border-top: 1px solid #fff;
+    border-left: 2px solid #fff;
+
+    @media only screen and (min-width: 768px) {
+        left: 28.5%;
+        width: 570px;
+        height: 370px;
+    }
 `;
 
 const StyledEmailInput = styled.input.attrs({ type: "email" })`
-  width: 105%;
+  width: 71%;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+
+  @media only screen and (min-width: 768px) {
+        width: 105%;
+    }
 `;
 
 const StyledNameInput = styled.input.attrs({ type: "email" })`
-  width: 30%;
+  width: 39%;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+
+  @media only screen and (min-width: 768px) {
+        width: 42%;
+    }
 `;
 
 const StyledMessageInput = styled.input.attrs({ type: "email" })`
-  width: 105%;
+  width: 71%;
   height: 100%;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+
+  @media only screen and (min-width: 768px) {
+        width: 105%;
+    }
+`;
+
+const SendBtn = styled.button`
+    width: 379px;
+    height: 40px;
+    position: relative;
+    left: 2%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    font-family: Kiona;
+
+    @media only screen and (min-width: 768px) {
+        width: 549px;
+    }
+`;
+
+const FooterContact = styled.div`
+    width: 100vw;
+    height: 30vh;
+    background-color: #000;
+    position: absolute;
+    bottom: -100vh;
+    opacity: 60%;
+    display: flex;   
+    justify-content: space-between; 
+`;
+
+
+const FooterFont = styled.p`
+    color: #fff;
+    font-size: 15px;
+    margin: 40px;
+    font-family: Kiona;
+
+    @media only screen and (min-width: 768px) {
+        font-size: 20px;
+    }
 `;
 
 export const Contact = () => {
     return (
         <div className="backgroundContract">
-            <div className='restaurantPhoto'></div>
+            <div className="headerContact">
+            <div id="PicOne" className='restaurantPhoto'></div>
+            <div id="PicTwo" className='restaurantPhoto'></div>
+            <div id="PicThree" className='restaurantPhoto'></div>
+            </div>
             <StyledContactFont>CONTACT</StyledContactFont>
             <StyledFormDiv>
                 <div className="NamePhone">
@@ -61,8 +125,13 @@ export const Contact = () => {
                 <div  className="Email"> 
                     <StyledEmailInput type="text" placeholder="Email"/>
                     <StyledMessageInput type="text" placeholder="Message"/>
+                    <SendBtn>Send</SendBtn>
                 </div>
             </StyledFormDiv>
+            <FooterContact>
+                <FooterFont>Open hours<br/>Monday - Thursday 16:00 - 00:00 <br/> Friday - Sunday 12 - 00.00</FooterFont>
+                <FooterFont>Contact<br/>Email: fabio@gmail.com <br/> Phone: 070 334 45 45</FooterFont>
+            </FooterContact>
         </div>
     )
 }
