@@ -1,26 +1,25 @@
 import React, { useEffect, useState } from "react";
-import { connectToBlockchain, getBookings } from "../services/blockchain.js";
 import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
+import { fetchBookings } from "./FetchBookings.jsx";
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
   
   useEffect(() => {
-    const fetchBookings = async () => {
+    (async function() {
       try {
-        const { contract } = await connectToBlockchain();
-        const restaurantId = 1; // for now, hard-coded
-
-        const sortedBookings = await getBookings(contract, restaurantId);
-
-        setBookings(sortedBookings);
-      } catch (error) {
-        console.error(error);
+        let getBookings = await fetchBookings();
+        console.log(getBookings);
+        setBookings(getBookings);
+        
+      } catch (e) {
+          console.error(e);
       }
-    };
-    fetchBookings();
+    })();
+    ShowBookings(bookings);
   }, []);
+    
 
   const filterOutBooking = (bookings, id) => {
     return bookings.filter((booking) => booking.id !== id);
@@ -53,6 +52,7 @@ export const BookingsManager = () => {
     try {
       let result = await editBooking(id, numberOfGuests, name, date, time);
       console.log(result);
+      fetchBookings();
       return result;
     } catch (error) {
       console.error(error);
