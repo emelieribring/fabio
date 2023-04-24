@@ -9,6 +9,7 @@ const StyledHamburgMenu = styled.div`
     border: none;
     cursor: pointer;
     position: absolute;
+    margin-top: 5px;
     right:20px;
     z-index: 2;
     color: #fff;

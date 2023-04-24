@@ -1,27 +1,26 @@
-.imgDiv{
-    background-image: url(fancyRestaurant.png);
+.imgDivAppetizers{
+    background-image: url(../Photos/fancyRestaurant.png);
     width: 400px;
-    height: 400px;
     position: absolute;
     top: 139%;
     left: 5%;
     opacity: 80%;
-    border: 1px solid #fff;
 }
 
 @media only screen and (min-width: 768px) {
 
-    .imgDiv{
+    .imgDivAppetizers{
         width: 400px;
+        height: 400px;
         top: 50%;
         left: 10%;
+        border: 1px solid #fff;
     }
 }
 
-.imgDivDessert{
+.imgDivMain{
     background-image: none;
     width: 360px;
-    height: 241px;
     position: absolute;
     top: 139.5%;
     left: 5%;
@@ -30,13 +29,39 @@
 
 @media only screen and (min-width: 768px) {
 
-    .imgDivDessert{
-        background-image: url(dessert-removebg-preview.png);
+    .imgDivMain{
+        background-image: url(../Photos/fancyRestaurantTwo.png);
         width: 400px;
-        top: 218%;
+        height: 400px;
+        top: 160%;
         left: 55%;
+        border: 1px solid #fff;
     }
 }
+
+
+.imgDivDessert{
+    background-image: none;
+    width: 400px;
+    position: absolute;
+    top: 200%;
+    left: 5%;
+    opacity: 80%;
+}
+
+@media only screen and (min-width: 768px) {
+
+    .imgDivDessert{
+        background-image: url(../Photos/restaurantPic1.png);
+        border: 1px solid #fff;
+        width: 400px;
+        height: 400px;
+        top: 280%;
+        left: 10%;
+        border: 1px solid #fff;
+    }
+} 
+
 
 span{
     color: rgb(98, 97, 97);
