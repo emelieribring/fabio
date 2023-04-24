@@ -62,7 +62,7 @@ function HamburgMenu() {
     <StyledHamburgMenu>
     <div>
       <button onClick={() => setIsOpen(!isOpen)}>☰</button>
-      {isOpen && (<Navigation></Navigation>)}
+      {isOpen && (<Navigation setIsOpen={setIsOpen}/>)}
     </div>
     </StyledHamburgMenu>
   );
