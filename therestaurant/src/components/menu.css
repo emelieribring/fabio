@@ -1,19 +1,20 @@
 .imgDiv{
-    background-image: url(tableDinner.png);
+    background-image: url(fancyRestaurant.png);
     width: 400px;
-    height: 300px;
+    height: 400px;
     position: absolute;
-    top: 155.5%;
+    top: 139%;
     left: 5%;
     opacity: 80%;
+    border: 1px solid #fff;
 }
 
 @media only screen and (min-width: 768px) {
 
     .imgDiv{
         width: 400px;
-        top: 88.5%;
-        left: 12%;
+        top: 50%;
+        left: 10%;
     }
 }
 

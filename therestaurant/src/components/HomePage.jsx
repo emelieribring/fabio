@@ -6,27 +6,31 @@ import { NavLink } from "react-router-dom"
 import { useState } from 'react';
 
 const StyledFabio = styled.h1`
- font-size: 100px;
+ font-size: 130px;
  position: absolute;
  align-self: center;
  top: 100px;
+ color:#000;
  font-family: Higuen;
 `;
 
 const StyledWelcome = styled.p`
  font-size: 20px;
  position: relative;
- top: 10px;
- left: 50px;
+ align-self: center;
+ left: 110px;
  font-family: Kiona;
+ color:#000;
 `;
 
 const StyledRestaurant = styled.p`
  font-size: 20px;
  position: relative;
+ align-self: center;
+ left: 115px;
  top: -40px;
- left: 50px;
  font-family: Kiona;
+ color:#000;
 `;
 
 const StyledAdminBtn = styled.button`
@@ -61,6 +65,7 @@ const StyledMenuBtn = styled.button`
 
 
 
+
 export const HomePage = () => {
 
     const [showLogin, setShowLogin] = useState(false);
@@ -74,6 +79,7 @@ export const HomePage = () => {
         <div className='background'>
         {!showLogin && (<StyledAdminBtn onClick={handleAdminBtn}>Admin</StyledAdminBtn>)}  
         {showLogin && <Login></Login>}
+        <div className='logo' src="logo.png" alt="" />
         <StyledFabio>
             <StyledWelcome>
                 WELCOME TO

@@ -5,7 +5,7 @@ import './Menu.css';
 const StyledMenuSide = styled.div`
     width: 100vw;
     height: 430vh;
-    background: linear-gradient(120deg , #F5DEB3, #8d7960 );
+    background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
     display: flex;
     flex-direction: column;
 

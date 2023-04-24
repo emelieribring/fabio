@@ -11,6 +11,7 @@ const StyledHamburgMenu = styled.div`
     position: absolute;
     right:20px;
     z-index: 2;
+    color: #fff;
   }
   
   ul {
