@@ -1,36 +1,19 @@
 .backgroundContract{
     width: 100vw;
-    height: 200vh;
+    height: 430vh;
     background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
     display: flex;
     flex-direction: column;
 }
 
-.headerContact{
-    display: flex;
-}
-
 .restaurantPhoto{
-    width: 400px;
+    width: 100vw;
     height: 50vh;
-    position: relative;
-    float: left;
     background-size: cover;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/contactPic2.png"); 
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("fancyRestaurantTwo.png"); 
     background-position: 80% 60%;
-    margin: 20px;
-    opacity: 70%;
-    border: 1px solid #fff;
+    filter: blur(3px);
 }
-
-#PicTwo{
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/fancyRestaurantTwo.png"); 
-}
-
-#PicThree{
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/contactPic3.png");
-}
-
 
 .Email{ 
     width: 500px;

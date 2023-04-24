@@ -4,7 +4,7 @@ import './menu.css';
 
 const StyledMenuSide = styled.div`
     width: 100vw;
-    height: 500vh;
+    height: 430vh;
     background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
     display: flex;
     flex-direction: column;
@@ -42,7 +42,7 @@ const MenuFont = styled.h1`
 
 const StyledAppetizers = styled.div`
     width: 400px;
-    height: 750px;
+    height: 1000px;
     background-color: none;
     position: relative;
     left: 5%;
@@ -62,7 +62,7 @@ const StyledAppetizers = styled.div`
 
 const StyledMainCourse = styled.div`
     width: 400px;
-    height: 750px;
+    height: 700px;
     background-color: none;
     position: relative;
     left: 5%;
@@ -128,7 +128,7 @@ export const Menu = () => {
     <StyledMenuSide>
 
         <MenuFont>MENU</MenuFont>
-        <div className="imgDivAppetizers"></div>
+        <div className="imgDiv"></div>
         <StyledAppetizers>
             <StyledMenuText>Appetizers</StyledMenuText>
             <StyledUlList>
@@ -149,7 +149,7 @@ export const Menu = () => {
                 <li><span>Gnocchi</span><br/>Small dumplings made from potato or semolina flour, served with various sauces such as tomato, pesto, or gorgonzola.</li>
             </StyledUlList>
         </StyledMainCourse>
-        <div className="imgDivMain"></div>
+        <div className="imgDivDessert"></div>
         <StyledDessert>
         <StyledMenuText>Dessert</StyledMenuText>
             <StyledUlList>
@@ -158,7 +158,7 @@ export const Menu = () => {
                 <li><span>Gelato</span><br/>Italian ice cream in various flavors such as pistachio, chocolate, and strawberry.</li>
             </StyledUlList>
         </StyledDessert>
-        <div className="imgDivDessert"></div>
+
     </StyledMenuSide>
     )
 }
