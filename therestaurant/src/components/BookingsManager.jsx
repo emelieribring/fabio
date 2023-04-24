@@ -44,7 +44,7 @@ export const BookingsManager = () => {
       }
     };
 
-    return <button onClick={handleClick}>delete</button>;
+    return <button onClick={handleClick}>Delete</button>;
   };
 
   const handleEdit = async ( id, numberOfGuests, name, date, time) => {
