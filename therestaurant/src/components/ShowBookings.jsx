@@ -1,12 +1,11 @@
 import { EditBooking } from "./EditBooking";
 
-export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
-  const filteredBookings = bookings.filter((booking) => booking.id !== "0");
+export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking, handleEdit }) => {
 
 
   return (
     <tbody>
-      {filteredBookings.map((booking) => (
+      {bookings.map((booking) => (
         <tr key={booking.id}>
           <td>{booking.id}</td>
           <td>{new Date(booking.date).toLocaleDateString()}</td>
@@ -17,7 +16,6 @@ export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
               .toString()
               .padStart(4, "0")
               .replace(/(\d{2})(\d{2})/, "$1:$2")}
-            :00
           </td>
           <td>
             <DeleteBtn
@@ -27,7 +25,10 @@ export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking }) => {
               phone={booking.phone}
               handleDeleteBooking={handleDeleteBooking}
             />
-            <EditBooking bookings={filteredBookings}/>
+            <EditBooking 
+            booking={booking}
+            handleEdit={handleEdit}
+            />
           </td>
         </tr>
       ))}

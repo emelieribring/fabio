@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { editBooking } from "../services/blockchain";
 import "./EditBooking.css"
 
 
-export const EditBooking = (booking) => {
-
+export const EditBooking = ({ handleEdit, booking }) => {
+ 
+ 
   const [showForm, setShowForm] = useState(false);
-  const [date, setDate] = useState(booking.bookings[0].date);
-  const [time, setTime] = useState(booking.bookings[0].time);
-  const [numberOfGuests, setNumberOfGuests] = useState(booking.bookings[0].numberOfGuests);
-  const [name, setName] = useState(booking.bookings[0].name);
+  const [date, setDate] = useState(booking.date);
+  const [time, setTime] = useState(booking.time);
+  const [numberOfGuests, setNumberOfGuests] = useState(booking.numberOfGuests);
+  const [name, setName] = useState(booking.name);
   
 
   const timeSlots = [
@@ -17,18 +17,16 @@ export const EditBooking = (booking) => {
       { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
   ];
   
-  const handleSubmit = async (event) => {
-      event.preventDefault();
-      try {
-        
-        let result = await editBooking(booking.id, numberOfGuests, name, date, time);
-        console.log(result)
-        return result;
-       
-      } catch (error) {
-        console.error(error);
-      }
-    };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      let result = await handleEdit(booking.id, numberOfGuests, name, date, time);
+      console.log(result);
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
 const handleChange = async (event) => {
 
@@ -44,7 +42,6 @@ const handleChange = async (event) => {
     setTime(value);
     console.log(value);
   } else if (name === "numberOfGuests") {
-    // Prevent negative party sizes
     if (parseInt(value) >= 0) {
       setNumberOfGuests(value);
       console.log(value);
@@ -116,4 +113,4 @@ const handleChange = async (event) => {
   </div>
 )
   
-};
+}
