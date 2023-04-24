@@ -1,13 +1,10 @@
 import React, { useState } from 'react';
-import { editBooking } from "../services/blockchain";
 import "./EditBooking.css"
-import { ShowBookings } from './ShowBookings';
 
 
-export const EditBooking = ({bookings, booking}) => {
+export const EditBooking = ({ handleEdit, booking }) => {
  
-  const [editedBookings, setBookings] = useState(bookings);
-  const [editedBooking, setEditedBooking] = useState(booking.id ,booking.numberOfGuests, booking.name, booking.date, booking.time)
+ 
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
@@ -20,24 +17,16 @@ export const EditBooking = ({bookings, booking}) => {
       { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
   ];
   
-  const handleSubmit = async (event) => {
-      event.preventDefault();
-      setEditedBooking(...editedBooking, booking.id, numberOfGuests, name, date, time)
-      setBookings(...editedBookings, editedBooking);
-      console.log(editedBookings, "HEEEEJ");
-      try {
-        
-        let result = await editBooking(booking.id, numberOfGuests, name, date, time);
-        console.log(result)
-        ShowBookings(editedBookings);
-        return result;
-       
-      } catch (error) {
-        console.error(error);
-      }
-      
-      
-    };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      let result = await handleEdit(booking.id, numberOfGuests, name, date, time);
+      console.log(result);
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
+  }
 
 const handleChange = async (event) => {
 
@@ -53,7 +42,6 @@ const handleChange = async (event) => {
     setTime(value);
     console.log(value);
   } else if (name === "numberOfGuests") {
-    // Prevent negative party sizes
     if (parseInt(value) >= 0) {
       setNumberOfGuests(value);
       console.log(value);
@@ -66,7 +54,6 @@ const handleChange = async (event) => {
     setShowForm(!showForm);
   }
 
-console.log(editedBookings)
   return (
     <div>
     <form>
@@ -126,4 +113,4 @@ console.log(editedBookings)
   </div>
 )
   
-};
+}

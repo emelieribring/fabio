@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { connectToBlockchain, getBookings } from "../services/blockchain.js";
-import { deleteBooking } from "../services/blockchain.js";
+import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
-
+  
   useEffect(() => {
     const fetchBookings = async () => {
       try {
@@ -48,6 +48,16 @@ export const BookingsManager = () => {
     return <button onClick={handleClick}>delete</button>;
   };
 
+  const handleEdit = async ( id, numberOfGuests, name, date, time) => {
+    
+    try {
+      let result = await editBooking(id, numberOfGuests, name, date, time);
+      console.log(result);
+      return result;
+    } catch (error) {
+      console.error(error);
+    }
+  };
 
   return (
     <table>
@@ -65,6 +75,7 @@ export const BookingsManager = () => {
         bookings={bookings}
         DeleteBtn={DeleteBtn}
         handleDeleteBooking={handleDeleteBooking}
+        handleEdit={handleEdit}
       />
     </table>
   );
