@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { Booking } from "./Booking";
-import {
-  getWeb3,
-  getContract,
-  createRestaurant,
-  getLastRestaurant,
-  connectToBlockchain,
-} from "../services/blockchain";
+import { createRestaurant, connectToBlockchain } from "../services/blockchain";
 
-const Blockchain = () => {
+export const Blockchain = () => {
   const [web3, setWeb3] = useState(null);
   const [contract, setContract] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -16,7 +9,7 @@ const Blockchain = () => {
   const [restaurantId, setRestaurantId] = useState(null);
   const [restaurantName, setRestaurantName] = useState("");
 
-// CREATE RESTAURANT
+  // CREATE RESTAURANT
   const handleCreateRestaurant = async () => {
     try {
       const result = await createRestaurant(web3, name);
@@ -33,19 +26,18 @@ const Blockchain = () => {
     }
   };
 
-
-// CONNECT TO BLOCKCHAIN
- useEffect(() => {
-   async function init() {
-     const result = await connectToBlockchain();
-     if (result) {
-       setWeb3(result.web3);
-       setContract(result.contract);
-     }
-     setLoading(false);
-   }
-   init();
- }, []);
+  // CONNECT TO BLOCKCHAIN
+  useEffect(() => {
+    async function init() {
+      const result = await connectToBlockchain();
+      if (result) {
+        setWeb3(result.web3);
+        setContract(result.contract);
+      }
+      setLoading(false);
+    }
+    init();
+  }, []);
 
   if (loading) {
     return <p>Loading...</p>;
@@ -54,7 +46,9 @@ const Blockchain = () => {
   return (
     <div>
       <p>Smart contract address: {contract.options.address}</p>
-      <p>Blockchain component works!</p>
+      <strong>
+        <p>Create restaurant</p>
+      </strong>
       <input
         type="text"
         placeholder="Enter restaurant name"
@@ -68,7 +62,4 @@ const Blockchain = () => {
       )}
     </div>
   );
-
 };
-
-export default Blockchain;
