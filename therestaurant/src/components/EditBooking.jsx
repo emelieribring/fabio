@@ -3,8 +3,8 @@ import "./EditBooking.css";
 import { CheckAvailability } from "./CheckAvailability";
 // import {timeSlots} from "./Booking"; // instead of hard-coding at two different locations
 
-// custom Hook for debounce
-function useDebounce(value, delay) {
+// custom hook for debounce
+const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ function useDebounce(value, delay) {
   }, [value, delay]);
 
   return debouncedValue;
-}
+};
 
 export const EditBooking = ({ handleEdit, booking }) => {
   const [showForm, setShowForm] = useState(false);
