@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import "./EditBooking.css"
-
+import { CheckAvailability } from "./CheckAvailability";
 
 export const EditBooking = ({ handleEdit, booking }) => {
  
@@ -10,6 +10,9 @@ export const EditBooking = ({ handleEdit, booking }) => {
   const [time, setTime] = useState(booking.time);
   const [numberOfGuests, setNumberOfGuests] = useState(booking.numberOfGuests);
   const [name, setName] = useState(booking.name);
+
+  const [isAvailable, setIsAvailable] = useState(null);
+
   
 
   const timeSlots = [
@@ -56,61 +59,71 @@ const handleChange = async (event) => {
 
   return (
     <div>
-    <form>
-      <button onClick={showEditForm}>Edit</button>
-    </form>
+      <form>
+        <button onClick={showEditForm}>Edit</button>
+      </form>
 
-    {showForm && (
-           
-           <form >
-             <div>
-               <label htmlFor="name">Name</label>
-               <input
-                 type="text"
-                 name="name"
-                 value={name}
-                 onChange={handleChange}
-                 className='editInput'
-               />
-             </div>
-             <div>
-               <label htmlFor="date">Date</label>
-               <input
-                 type="text"
-                 name="date"
-                 value={date}
-                 onChange={handleChange}
-                 className='editInput'
-               />
-             </div>
-             <div>
-               <label htmlFor="time">Time</label>
-               <select name="time" value={time} onChange={handleChange}>
-                 <option value="">Select time slot</option>
-                 {timeSlots.map((slot) => (
-                   <option key={slot.id} value={String(slot.start)}>
-                     {slot.label}
-                   </option>
-                 ))}
-               </select>
-             </div>
-             <div>
-               <label htmlFor="numberOfGuests">Party size</label>
-               <input
-                 type="number"
-                 min="0"
-                 step="1"
-                 name="numberOfGuests"
-                 value={numberOfGuests}
-                 onChange={handleChange}
-                 className='editInput'
-               />
-             </div>
-             <button onClick={handleSubmit}>Save</button>
-         </form>
-         
-    )}
-  </div>
-)
+      {showForm && (
+        <form>
+          <div>
+            <label htmlFor="name">Name</label>
+            <input
+              type="text"
+              name="name"
+              value={name}
+              onChange={handleChange}
+              className="editInput"
+            />
+          </div>
+          <div>
+            <label htmlFor="date">Date</label>
+            <input
+              type="text"
+              name="date"
+              value={date}
+              onChange={handleChange}
+              className="editInput"
+            />
+          </div>
+          <div>
+            <label htmlFor="time">Time</label>
+            <select name="time" value={time} onChange={handleChange}>
+              <option value="">Select time slot</option>
+              {timeSlots.map((slot) => (
+                <option key={slot.id} value={String(slot.start)}>
+                  {slot.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="numberOfGuests">Party size</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              name="numberOfGuests"
+              value={numberOfGuests}
+              onChange={handleChange}
+              className="editInput"
+            />
+          </div>
+          <CheckAvailability
+            isAvailable={isAvailable}
+            setIsAvailable={setIsAvailable}
+            partySize={numberOfGuests}
+            time={time}
+            restaurantId={booking.restaurantId}
+            date={date}
+            timeSlots={timeSlots}
+          />
+
+          <button onClick={handleSubmit} disabled={isAvailable === null || !isAvailable}>
+  Save
+</button>
+        </form>
+      )}
+    </div>
+  );
   
 }
