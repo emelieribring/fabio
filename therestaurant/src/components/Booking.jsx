@@ -3,6 +3,17 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
+import { createBooking } from "../services/blockchain.js";
+import './Booking.css';
+import {
+  checkAvailability,
+  connectToBlockchain,
+} from "../services/blockchain.js";
+
+const timeSlots = [
+  { id: 1, label: "18:00 - 21:00", start: 1800, end: 2100 },
+  { id: 2, label: "21:00 - 24:00", start: 2100, end: 2400 },
+];
 
 export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
@@ -62,7 +73,7 @@ export const Booking = () => {
   };
 
   return (
-    <div>
+    <div className="bookingDiv">
       <h1>Book a table</h1>
       <BeginBooking
         restaurantId={restaurantId}

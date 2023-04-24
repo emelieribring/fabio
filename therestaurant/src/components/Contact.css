@@ -1,0 +1,20 @@
+.backgroundContract{
+    width: 100vw;
+    height: 430vh;
+    background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
+    display: flex;
+    flex-direction: column;
+}
+
+.restaurantPhoto{
+    width: 100vw;
+    height: 50vh;
+    background-size: cover;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("fancyRestaurantTwo.png"); 
+    background-position: 80% 60%;
+    filter: blur(3px);
+}
+
+.Email{ 
+    width: 500px;
+}

@@ -1,0 +1,43 @@
+.imgDiv{
+    background-image: url(fancyRestaurant.png);
+    width: 400px;
+    height: 400px;
+    position: absolute;
+    top: 139%;
+    left: 5%;
+    opacity: 80%;
+    border: 1px solid #fff;
+}
+
+@media only screen and (min-width: 768px) {
+
+    .imgDiv{
+        width: 400px;
+        top: 50%;
+        left: 10%;
+    }
+}
+
+.imgDivDessert{
+    background-image: none;
+    width: 360px;
+    height: 241px;
+    position: absolute;
+    top: 139.5%;
+    left: 5%;
+    opacity: 80%;
+}
+
+@media only screen and (min-width: 768px) {
+
+    .imgDivDessert{
+        background-image: url(dessert-removebg-preview.png);
+        width: 400px;
+        top: 218%;
+        left: 55%;
+    }
+}
+
+span{
+    color: rgb(98, 97, 97);
+}

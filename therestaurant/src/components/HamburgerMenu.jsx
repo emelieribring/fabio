@@ -2,7 +2,17 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Navigation } from './Navigation';
 
-
+const StyledHamburgMenu = styled.div`
+  button {
+    font-size: 50px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right:20px;
+    z-index: 2;
+    color: #fff;
+  }
 
 const StyledHamburgMenu = styled.div`
 button {
@@ -14,6 +24,7 @@ button {
   right:20px;
   z-index: 2;
 }
+
 
 ul {
   list-style-type: none;
@@ -57,14 +68,11 @@ function HamburgMenu() {
 
 
 
-
   return (
     <StyledHamburgMenu>
     <div>
       <button onClick={() => setIsOpen(!isOpen)}>☰</button>
-      {isOpen && (
-        <Navigation></Navigation>
-      )}
+      {isOpen && (<Navigation></Navigation>)}
     </div>
     </StyledHamburgMenu>
   );

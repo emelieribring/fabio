@@ -1,5 +1,22 @@
 .background{
+    display: flex;
     width: 100vw;
     height: 100vh;
-    background-image: url(backgroundDukning.jpg);
+    max-width: 100vw;
+    background-size:cover;
+    background-image: url(tableBackground.jpg);
+    backdrop-filter: blur(10px);
+    flex-direction: column;
 }
+
+.logo{
+    width: 50px;
+    height: 50px;
+    background-image: url(logo.png);
+    background-size: cover;
+    position: absolute;
+    align-self: center;
+    top: 70px;
+}
+
+
