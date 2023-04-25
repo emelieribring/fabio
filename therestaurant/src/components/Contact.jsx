@@ -111,24 +111,26 @@ const FooterFont = styled.p`
 
 export const Contact = () => {
     return (
-        <div className="backgroundContract">
+        <div className="backgroundContact">
             <div className="headerContact">
-            <div id="PicOne" className='restaurantPhoto'></div>
-            <div id="PicTwo" className='restaurantPhoto'></div>
-            <div id="PicThree" className='restaurantPhoto'></div>
+                <div id="PicOne" className='restaurantPhoto'></div>
+                <div id="PicTwo" className='restaurantPhoto'></div>
+                <div id="PicThree" className='restaurantPhoto'></div>
             </div>
             <StyledContactFont>CONTACT</StyledContactFont>
-            <StyledFormDiv>
-                <div className="NamePhone">
-                    <StyledNameInput type="text" placeholder="Name" />
-                    <StyledNameInput type="text" placeholder="Phone" />
-                </div>
-                <div  className="Email"> 
-                    <StyledEmailInput type="text" placeholder="Email"/>
-                    <StyledMessageInput type="text" placeholder="Message"/>
-                    <SendBtn>Send</SendBtn>
-                </div>
-            </StyledFormDiv>
+            <div className="contactForm">
+                <StyledFormDiv>
+                    <div className="NamePhone">
+                        <StyledNameInput type="text" placeholder="Name" />
+                        <StyledNameInput type="text" placeholder="Phone" />
+                    </div>
+                    <div  className="Email"> 
+                        <StyledEmailInput type="text" placeholder="Email"/>
+                        <StyledMessageInput type="text" placeholder="Message"/>
+                        <SendBtn>Send</SendBtn>
+                    </div>   
+                </StyledFormDiv>
+            </div> 
             <FooterContact>
                 <FooterFont>Open hours<br/>Monday - Thursday 16:00 - 00:00 <br/> Friday - Sunday 12 - 00.00</FooterFont>
                 <FooterFont>Contact<br/>Email: fabio@gmail.com <br/> Phone: 070 334 45 45</FooterFont>

@@ -1,4 +1,4 @@
-.backgroundContract{
+.backgroundContact{
    width: 100vw;
    height: 200vh;
    background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
@@ -7,18 +7,25 @@
    justify-items: center;
 }
 
+.contactForm{
+    display: flex;
+    width: 100vw;
+    justify-content: center;
+ }
+
 .restaurantPhoto{
     width: 400px;
     height: 50vh;
     position: relative;
     float: left;
     background-size: cover;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/contactPic2.png"); 
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/contactPic2.png");
     background-position: 80% 60%;
     margin: 20px;
     opacity: 70%;
     border: 1px solid #fff;
-}
+ }
+
 
 .headerContact{
     display: flex;
