@@ -1,10 +1,17 @@
 .bookingDiv{
     position: relative;
-    margin: 100px;
+    display: flex;
+    width: 100vw;
+    height: 200vh;
+    background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
+    flex-direction: column;
 }
 
 h1{
-    margin: 0;
+    font-size: 60px;
+    position: relative;
+    font-family: Higuen;
+    align-self: center;
 }
 
 input{

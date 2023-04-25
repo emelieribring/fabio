@@ -18,7 +18,7 @@ const StyledWelcome = styled.p`
  font-size: 20px;
  position: relative;
  align-self: center;
- left: 110px;
+ margin-left: 110px;
  font-family: Kiona;
  color:#000;
 `;
@@ -27,7 +27,7 @@ const StyledRestaurant = styled.p`
  font-size: 20px;
  position: relative;
  align-self: center;
- left: 115px;
+ margin-left: 110px;
  top: -40px;
  font-family: Kiona;
  color:#000;
@@ -57,7 +57,7 @@ const StyledMenuBtn = styled.button`
     width: 200px;
     height: 50px;
     align-self: center;
-    top: 400px;
+    top: 450px;
     color: #fff;
     border: 1px solid #fff;
     cursor: pointer;

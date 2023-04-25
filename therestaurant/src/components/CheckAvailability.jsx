@@ -1,9 +1,33 @@
 import React from "react";
+import styled from "styled-components";
 import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
 import { Booking} from "./Booking";
+
+const StyledCheckBtn = styled.button`
+  width: 300px;
+  height: 50px;
+  padding: 10px;
+  left: -35px;
+  position: relative;
+  align-self: center;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid gray;
+  margin: 20px;
+  font-family: Kiona;
+  color: #000;
+`;
+
+const StyledP = styled.p`
+    font-family: Kiona;
+    color: #fff;
+    align-self: center;
+    font-size: 30px;
+`;
+
 
 export const CheckAvailability = ({
   isAvailable,
@@ -67,21 +91,21 @@ export const CheckAvailability = ({
 
   return (
     <>
-      <button
+      <StyledCheckBtn
         type="button"
         onClick={handleCheckAvailability}
         disabled={!restaurantId || !partySize || !date || !timeSlots}
       >
         Check availability
-      </button>
+      </StyledCheckBtn>
       {isAvailable === null ? null : isAvailable ? (
         partySize === "0" ? (
-          <p>Hej Sebastian! Du är så välkommen!</p>
+          <StyledP>Hej Sebastian! Du är så välkommen!</StyledP>
         ) : (
-          <p>Table available!</p>
+          <StyledP>Table available!</StyledP>
         )
       ) : (
-        <p>
+        <StyledP>
           {partySize === "0"
             ? "Hej Sebastian! Du är så välkommen!"
             : `No tables available for ${partySize} ${
@@ -89,7 +113,7 @@ export const CheckAvailability = ({
               } at ${time.slice(0, 2)}:${time.slice(
                 2
               )}. Please select another date.`}
-        </p>
+        </StyledP>
       )}
     </>
   );

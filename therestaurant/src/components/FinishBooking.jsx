@@ -2,6 +2,23 @@
 
 import React from "react";
 import { createBooking } from "../services/blockchain";
+import styled from "styled-components";
+
+const StyledBtnBook = styled.button`
+  width: 300px;
+  height: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid gray;
+  margin: 5px;
+  position: relative;
+  left: 35%;
+  top: 100%;
+  font-family: Kiona;
+  color: #000;
+`;
+
 
 export const FinishBooking = ({
   restaurantId,
@@ -63,7 +80,7 @@ export const FinishBooking = ({
 
   return (
     <form onSubmit={handleSubmit}>
-      <button type="submit">Book</button>
+      <StyledBtnBook type="submit">Book</StyledBtnBook>
     </form>
   );
 };
