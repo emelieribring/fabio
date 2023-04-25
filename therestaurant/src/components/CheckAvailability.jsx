@@ -8,10 +8,11 @@ import { Booking} from "./Booking";
 
 
 const StyledDivAvailability = styled.div`
-   display: flex;
-   flex-direction: column;
-   width: 100vw;
-   justify-content: center;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    width: 400px;
+    align-self: center;
 `;
 
 
@@ -27,7 +28,7 @@ const StyledCheckBtn = styled.button`
  margin: 20px;
  font-family: Kiona;
  color: #000;
- left: -10px;
+ left: -30px;
 `;
 
 
@@ -102,7 +103,7 @@ export const CheckAvailability = ({
   };
 
   return (
-    <>
+    <StyledDivAvailability>
       <StyledCheckBtn
         type="button"
         onClick={handleCheckAvailability}
@@ -127,6 +128,6 @@ export const CheckAvailability = ({
               )}. Please select another date.`}
         </StyledP>
       )}
-    </>
-  );
+    </StyledDivAvailability>
+  ); 
 };

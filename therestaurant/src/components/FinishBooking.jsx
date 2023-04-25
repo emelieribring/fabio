@@ -2,17 +2,19 @@
 
 import React from "react";
 import { createBooking } from "../services/blockchain";
+import styled from "styled-components";
 
 const StyledDivBook = styled.div`
- display: flex;
- width: 100vw;
- justify-content: center;
+  display: flex;
+  width: 200px;
+  justify-content: center;
 `;
 
 
 const StyledFormBook = styled.form`
- display: flex;
- width: 200px;
+    display: flex;
+    align-self: center;
+    width: 200px;
 `;
 
 
@@ -92,8 +94,10 @@ export const FinishBooking = ({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <button type="submit">Book</button>
-    </form>
-  );
+    <StyledDivBook>
+      <StyledFormBook onSubmit={handleSubmit}>
+        <StyledBtnBook type="submit">Book</StyledBtnBook>
+      </StyledFormBook>
+    </StyledDivBook>
+  ); 
 };

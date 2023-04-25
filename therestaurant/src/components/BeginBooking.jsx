@@ -51,48 +51,50 @@ export const BeginBooking = ({
   const currentDate = new Date().toISOString().split("T")[0];
 
   return (
-    <div className="BeginBookDiv">
-      <div>
-        <StyledLabel htmlFor="restaurantId">Restaurant ID</StyledLabel>
-        <StyledInput
-          type="text"
-          name="restaurantId"
-          value={restaurantId}
-          onChange={handleInputChange}
-        />
-      </div>
-      <div>
-        <StyledLabel htmlFor="date">Date</StyledLabel><br></br>
-        <StyledInput
-          type="date"
-          name="date"
-          value={date}
-          onChange={handleInputChange}
-          min={currentDate}
-        />
-      </div>
-      <div>
-        <StyledLabel htmlFor="time">Time</StyledLabel><br></br>
-        <StyledSelect name="time" value={time} onChange={handleInputChange}>
-          <option value="">Select time slot</option>
-          {timeSlots.map((slot) => (
-            <option key={slot.id} value={String(slot.start)}>
-              {slot.label}
-            </option>
-          ))}
-        </StyledSelect>
-      </div>
-      <div>
-        <StyledLabel htmlFor="partySize">Party size</StyledLabel><br></br>
-        <StyledInput
-          type="number"
-          min="0"
-          step="1"
-          name="partySize"
-          value={partySize}
-          onChange={handleInputChange}
-        />
-      </div>
-    </div>
+    <BeginBackground>
+      <BeginStyled>
+        <div>
+          <StyledLabel htmlFor="restaurantId">Restaurant ID</StyledLabel><br></br>
+          <StyledInput
+            type="text"
+            name="restaurantId"
+            value={restaurantId}
+            onChange={handleInputChange}
+          />
+        </div>
+        <div>
+          <StyledLabel htmlFor="date">Date</StyledLabel><br></br>
+          <StyledInput
+            type="date"
+            name="date"
+            value={date}
+            onChange={handleInputChange}
+            min={currentDate}
+          />
+        </div>
+        <div>
+          <StyledLabel htmlFor="time">Time</StyledLabel><br></br>
+          <StyledSelect name="time" value={time} onChange={handleInputChange}>
+            <option value="">Select time slot</option>
+            {timeSlots.map((slot) => (
+              <option key={slot.id} value={String(slot.start)}>
+                {slot.label}
+              </option>
+            ))}
+          </StyledSelect>
+        </div>
+        <div>
+          <StyledLabel htmlFor="partySize">Party size</StyledLabel><br></br>
+          <StyledInput
+            type="number"
+            min="0"
+            step="1"
+            name="partySize"
+            value={partySize}
+            onChange={handleInputChange}
+          />
+        </div>
+      </BeginStyled>
+    </BeginBackground>
   );
 };
