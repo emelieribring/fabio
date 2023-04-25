@@ -6,8 +6,8 @@ import { FinishBooking } from "./FinishBooking";
 import './Booking.css';
 import styled from "styled-components";
 
-// import { createBooking } from "../services/blockchain.js";
-// import {
+import { createBooking } from "../services/blockchain.js";
+import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
