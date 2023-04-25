@@ -2,39 +2,55 @@ import React, { useEffect, useState } from "react";
 import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
 import { fetchBookings } from "./FetchBookings.jsx";
+import { getWeb3 } from "../services/blockchain.js"; // in order to fix MetaMask error when user denies MetaMask transaction to be executed
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
-  
+
   useEffect(() => {
-    (async function() {
+    (async function () {
       try {
         let getBookings = await fetchBookings();
         console.log(getBookings);
         setBookings(getBookings);
-        
       } catch (e) {
-          console.error(e);
+        console.error(e);
       }
     })();
-    //ShowBookings(bookings);
   }, []);
-    
 
   const filterOutBooking = (bookings, id) => {
     return bookings.filter((booking) => booking.id !== id);
   };
 
-  const handleDeleteBooking = async (id) => {
-    try {
-      await deleteBooking(id);
-      const updatedBookings = filterOutBooking(bookings, id);
-      setBookings(updatedBookings);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
+    const handleDeleteBooking = async (id) => {
+      try {
+        await deleteBooking(id);
+        const updatedBookings = filterOutBooking(bookings, id);
+        setBookings(updatedBookings);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    
+/* // fixing MetaMask error when not completing deletion operation
+ const handleDeleteBooking = async (id) => {
+   try {
+     const web3Instance = await getWeb3();
+     const transactionHash = await deleteBooking(id); // Get the transaction hash
+     const receipt = await web3Instance.eth.getTransactionReceipt(
+       transactionHash
+     ); // get the transaction receipt first!
+     if (receipt && receipt.status) {
+       // wait for successful transaction before updating bookings!
+       const updatedBookings = filterOutBooking(bookings, id);
+       setBookings(updatedBookings);
+     }
+   } catch (error) {
+     console.error(error);
+   }
+ };
+ */
   const DeleteBtn = ({ id, handleDeleteBooking }) => {
     const handleClick = async () => {
       try {
@@ -44,15 +60,13 @@ export const BookingsManager = () => {
       }
     };
 
-    return <button onClick={handleClick}>delete</button>;
+    return <button onClick={handleClick}>Delete</button>;
   };
 
-  const handleEdit = async ( id, numberOfGuests, name, date, time) => {
-    
+  const handleEdit = async (id, numberOfGuests, name, date, time) => {
     try {
       let result = await editBooking(id, numberOfGuests, name, date, time);
       console.log(result);
-      //fetchBookings();
       return result;
     } catch (error) {
       console.error(error);
@@ -80,6 +94,3 @@ export const BookingsManager = () => {
     </table>
   );
 };
-
-// NEED delettebtn here bc of filter bookings, cant be seperated. (setbookings). Would rather put if-sats at row 48-54 but dont know how.
-// -- Cathy: created a separate function handleDeleteBooking() to update the state and call it from handleClick(). Not sure this made it "simpler" but def more modular!

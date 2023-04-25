@@ -3,8 +3,8 @@ import "./EditBooking.css";
 import { CheckAvailability } from "./CheckAvailability";
 // import {timeSlots} from "./Booking"; // instead of hard-coding at two different locations
 
-// custom Hook for debounce
-function useDebounce(value, delay) {
+// custom hook for debounce
+const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ function useDebounce(value, delay) {
   }, [value, delay]);
 
   return debouncedValue;
-}
+};
 
 export const EditBooking = ({ handleEdit, booking }) => {
   const [showForm, setShowForm] = useState(false);
@@ -38,7 +38,7 @@ export const EditBooking = ({ handleEdit, booking }) => {
     setName(debouncedName);
   }, [debouncedName]);
 
-  const timeSlots = [
+const timeSlots = [
     { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
     { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
   ];
@@ -54,10 +54,24 @@ export const EditBooking = ({ handleEdit, booking }) => {
         time
       );
       console.log(result);
+      setShowForm(false); // Close the form
+      setIsAvailable(null);
+      setIsOtherFieldsChanged(false);
       return result;
     } catch (error) {
       console.error(error);
     }
+  };
+
+  const handleCancel = () => {
+    setShowForm(false);
+    setDate(booking.date);
+    setTime(booking.time);
+    setNumberOfGuests(booking.numberOfGuests);
+    setName(booking.name);
+    setUncommittedName(booking.name);
+    setIsAvailable(null);
+    setIsOtherFieldsChanged(false);
   };
 
   const handleChange = async (event) => {
@@ -108,74 +122,78 @@ export const EditBooking = ({ handleEdit, booking }) => {
   };
 
  return (
-    <div>
-      <form>
-        <button onClick={showEditForm}>Edit</button>
-      </form>
+   <div>
+     <form>
+       <button onClick={showEditForm}>Edit</button>
+     </form>
 
-      {showForm && (
-        <form style={{ border: "1px solid darkgrey", borderRadius: "5px", padding: "16px" }}>
-          <div>
-            <label htmlFor="name">Name</label>
-            <input
-              type="text"
-              name="name"
-              value={name}
-              onChange={(event) => setUncommittedName(event.target.value)}
-              className="editInput"
-            />
-          </div>
-          <div>
-            <label htmlFor="date">Date</label>
-            <input
-              type="text"
-              name="date"
-              value={date}
-              onChange={handleChange}
-              className="editInput"
-            />
-          </div>
-          <div>
-            <label htmlFor="time">Time</label>
-            <select name="time" value={time} onChange={handleChange}>
-              <option value="">Select time slot</option>
-              {timeSlots.map((slot) => (
-                <option key={slot.id} value={String(slot.start)}>
-                  {slot.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="numberOfGuests">Party size</label>
-            <input
-              type="number"
-              min="0"
-              step="1"
-              name="numberOfGuests"
-              value={numberOfGuests}
-              onChange={handleChange}
-              className="editInput"
-            />
-          </div>
-          <CheckAvailability
-            isAvailable={isAvailable}
-            setIsAvailable={setIsAvailable}
-            partySize={numberOfGuests}
-            time={time}
-            restaurantId={booking.restaurantId}
-            date={date}
-            timeSlots={timeSlots}
-          />
+     {showForm && (
+       <form
+         style={{
+           border: "1px solid darkgrey",
+           borderRadius: "5px",
+           padding: "16px",
+         }}
+       >
+         <div>
+           <label htmlFor="name">Name</label>
+           <input
+             type="text"
+             name="name"
+             value={name}
+             onChange={(event) => setUncommittedName(event.target.value)}
+             className="editInput"
+           />
+         </div>
+         <div>
+           <label htmlFor="date">Date</label>
+           <input
+             type="text"
+             name="date"
+             value={date}
+             onChange={handleChange}
+             className="editInput"
+           />
+         </div>
+         <div>
+           <label htmlFor="time">Time</label>
+           <select name="time" value={time} onChange={handleChange}>
+             <option value="">Select time slot</option>
+             {timeSlots.map((slot) => (
+               <option key={slot.id} value={String(slot.start)}>
+                 {slot.label}
+               </option>
+             ))}
+           </select>
+         </div>
+         <div>
+           <label htmlFor="numberOfGuests">Party size</label>
+           <input
+             type="number"
+             min="0"
+             step="1"
+             name="numberOfGuests"
+             value={numberOfGuests}
+             onChange={handleChange}
+             className="editInput"
+           />
+         </div>
+         <CheckAvailability
+           isAvailable={isAvailable}
+           setIsAvailable={setIsAvailable}
+           partySize={numberOfGuests}
+           time={time}
+           restaurantId={booking.restaurantId}
+           date={date}
+           timeSlots={timeSlots}
+         />
 
-          <button
-            onClick={handleSubmit}
-            disabled={!isSaveEnabled()}
-          >
-            Save
-          </button>
-        </form>
-      )}
-    </div>
-  );
+         <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
+           Save
+         </button>
+         <button onClick={handleCancel}>Cancel</button>
+       </form>
+     )}
+   </div>
+ );
 }
