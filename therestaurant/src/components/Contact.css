@@ -19,6 +19,10 @@
     border: 1px solid #fff;
 }
 
+.headerContact{
+    display: flex;
+}
+
 #PicTwo{
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../Photos/fancyRestaurantTwo.png"); 
 }
@@ -28,6 +32,3 @@
 }
 
 
-.Email{ 
-    width: 500px;
-}

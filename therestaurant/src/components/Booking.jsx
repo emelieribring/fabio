@@ -3,15 +3,22 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
+import './Booking.css';
+import styled from "styled-components";
+
 import { createBooking } from "../services/blockchain.js";
-// import './Booking.css';
 import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
 
+const BookingFormDiv = styled.div`
+      position: relative;
+      align-self: center;
+  `;
 
 export const Booking = (Admin) => {
+
 
 const isitAdmin = Admin.isAdmin; 
 const [restaurantId, setRestaurantId] = useState("");
@@ -25,6 +32,8 @@ const [isAvailable, setIsAvailable] = useState(null);
 const [bookingComplete, setBookingComplete] = useState(false);
 const [bookingMessage, setBookingMessage] = useState(null);
 const [gdprAccepted, setGdprAccepted] = useState(false);
+const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
+
 
 
 const timeSlots = [
@@ -109,6 +118,7 @@ return (
           gdprAccepted={gdprAccepted}
           setGdprAccepted={setGdprAccepted}
         />
+
 
         <FinishBooking
           restaurantId={restaurantId}

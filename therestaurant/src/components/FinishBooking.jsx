@@ -46,10 +46,12 @@ export const FinishBooking = ({
           partySize
         );
         setBookingMessage(
-          `Hi! We have received your booking for ${date} and ${time.slice(
+          `Hi! We have received your booking for ${date} at ${time.slice(
             0,
             2
-          )}:${time.slice(2)}. Welcome!`
+          )}:${time.slice(2)}. We have reserved ${Math.ceil(
+            partySize / 6
+          )} table(s) for your party of ${partySize}. Welcome!`
         );
         console.log("Booking created:", result);
       }
