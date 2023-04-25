@@ -4,12 +4,16 @@ import styled from "styled-components";
 
 const StyledDiv = styled.div`
     display: flex;
-    flex-direction: column;
-    width: 440px;
-    align-self: center;
+    width: 100vw;
+    justify-content: center;
+`;
+
+const StyledCheckForm = styled.div`
+    width: 250px;
     position: relative;
-    top: 50px;
-    left: 5%;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
 `;
 
 const StyledInput = styled.input`
