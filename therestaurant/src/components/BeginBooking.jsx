@@ -1,4 +1,31 @@
 import React from "react";
+import styled from "styled-components";
+
+
+const StyledInput = styled.input`
+  width: 71%;
+  height: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid gray;
+  margin: 5px;
+`;
+
+const StyledSelect = styled.select`
+  width: 77%;
+  height: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1px solid gray;
+  margin: 5px;
+`;
+
+const StyledLabel = styled.label`
+    font-family: Kiona;
+    color: #fff;
+`;
 
 export const BeginBooking = ({
   restaurantId,
@@ -13,8 +40,8 @@ export const BeginBooking = ({
   return (
     <>
       <div>
-        <label htmlFor="restaurantId">Restaurant ID</label>
-        <input
+        <StyledLabel htmlFor="restaurantId">Restaurant ID</StyledLabel>
+        <StyledInput
           type="text"
           name="restaurantId"
           value={restaurantId}
@@ -22,8 +49,8 @@ export const BeginBooking = ({
         />
       </div>
       <div>
-        <label htmlFor="date">Date</label>
-        <input
+        <StyledLabel htmlFor="date">Date</StyledLabel><br></br>
+        <StyledInput
           type="date"
           name="date"
           value={date}
@@ -32,19 +59,19 @@ export const BeginBooking = ({
         />
       </div>
       <div>
-        <label htmlFor="time">Time</label>
-        <select name="time" value={time} onChange={handleInputChange}>
+        <StyledLabel htmlFor="time">Time</StyledLabel><br></br>
+        <StyledSelect name="time" value={time} onChange={handleInputChange}>
           <option value="">Select time slot</option>
           {timeSlots.map((slot) => (
             <option key={slot.id} value={String(slot.start)}>
               {slot.label}
             </option>
           ))}
-        </select>
+        </StyledSelect>
       </div>
       <div>
-        <label htmlFor="partySize">Party size</label>
-        <input
+        <StyledLabel htmlFor="partySize">Party size</StyledLabel><br></br>
+        <StyledInput
           type="number"
           min="0"
           step="1"

@@ -4,7 +4,7 @@ import './menu.css';
 
 const StyledMenuSide = styled.div`
     width: 100vw;
-    height: 500vh;
+    height: 400vh;
     background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
     display: flex;
     flex-direction: column;
@@ -31,12 +31,12 @@ const MenuFont = styled.h1`
     font-size: 120px;
     position: absolute;
     align-self: center;
-    top: 60px;
+    top: -10px;
     font-family: Higuen;
 
     @media only screen and (min-width: 768px) {
         font-size: 120px;
-        top: 40px;
+        top: -30px;
     }
 `;
 
@@ -104,7 +104,7 @@ const StyledMenuText = styled.h1`
     font-size: 40px; 
     position: absolute;
     color: #fff;
-    top: -50px;
+    top: -80px;
 `;
 
 const StyledUlList = styled.ul `

@@ -4,11 +4,18 @@ import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
 import { createBooking } from "../services/blockchain.js";
-// import './Booking.css';
+import './Booking.css';
+import styled from "styled-components";
+
 import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
+
+const BookingFormDiv = styled.div`
+      position: relative;
+      align-self: center;
+  `;
 
 export const timeSlots = [
   { id: 1, label: "18:00 - 21:00", start: 1800, end: 2100 },
@@ -75,6 +82,7 @@ export const Booking = () => {
   return (
     <div className="bookingDiv">
       <h1>Book a table</h1>
+      <BookingFormDiv>
       <BeginBooking
         restaurantId={restaurantId}
         setRestaurantId={setRestaurantId}
@@ -85,6 +93,7 @@ export const Booking = () => {
         timeSlots={timeSlots}
         handleInputChange={handleInputChange}
       />
+      </BookingFormDiv>
       <CheckAvailability
         isAvailable={isAvailable}
         setIsAvailable={setIsAvailable}

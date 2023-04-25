@@ -4,7 +4,7 @@ import './Contact.css';
 const StyledContactFont = styled.h1`
     font-size: 60px;
     color: #fff;
-    top:20px;
+    top: -60px;
     font-family: Kiona;
     position: relative;
     align-self: center;
@@ -19,25 +19,28 @@ const StyledFormDiv = styled.form`
     left:5%;
     width: 400px;
     height: 370px;
-    top: 2%;
+    top: -8%;
     display: flex;
     flex-direction: column;
     border-top: 1px solid #fff;
     border-left: 2px solid #fff;
+    padding: 5px;
 
     @media only screen and (min-width: 768px) {
         left: 28.5%;
         width: 570px;
         height: 370px;
+        top: -10%;
     }
 `;
 
 const StyledEmailInput = styled.input.attrs({ type: "email" })`
-  width: 71%;
+  width: 350px;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+  margin: 5px;
 
   @media only screen and (min-width: 768px) {
         width: 105%;
@@ -45,24 +48,26 @@ const StyledEmailInput = styled.input.attrs({ type: "email" })`
 `;
 
 const StyledNameInput = styled.input.attrs({ type: "email" })`
-  width: 39%;
+  width: 40%;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+  margin: 5px;
 
   @media only screen and (min-width: 768px) {
-        width: 42%;
+        width: 43%;
     }
 `;
 
 const StyledMessageInput = styled.input.attrs({ type: "email" })`
-  width: 71%;
+  width: 350px;
   height: 100%;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
+  margin: 5px;
 
   @media only screen and (min-width: 768px) {
         width: 105%;
@@ -70,10 +75,10 @@ const StyledMessageInput = styled.input.attrs({ type: "email" })`
 `;
 
 const SendBtn = styled.button`
-    width: 379px;
+    width: 375px;
     height: 40px;
     position: relative;
-    left: 2%;
+    left: 1%;
     padding: 10px;
     font-size: 16px;
     border-radius: 5px;
