@@ -3,19 +3,11 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
-import './Booking.css';
-import styled from "styled-components";
-
 import { createBooking } from "../services/blockchain.js";
 import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
-
-const BookingFormDiv = styled.div`
-      position: relative;
-      align-self: center;
-  `;
 
 export const Booking = (Admin) => {
 
@@ -85,7 +77,7 @@ const handleBooking = async () => {
 };
 
 return (
-  <div className="bookingDiv">
+  <div>
     {!isitAdmin && (<h1>Book a table</h1>)}
     <BeginBooking
       restaurantId={restaurantId}

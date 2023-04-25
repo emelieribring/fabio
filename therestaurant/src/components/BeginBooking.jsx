@@ -1,10 +1,10 @@
 import React from "react";
 import styled from "styled-components";
+import './Booking.css';
 
 
 const StyledInput = styled.input`
-  width: 71%;
-  height: 100%;
+  width: 400px;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
@@ -13,8 +13,7 @@ const StyledInput = styled.input`
 `;
 
 const StyledSelect = styled.select`
-  width: 77%;
-  height: 100%;
+  width: 400px;
   padding: 10px;
   font-size: 16px;
   border-radius: 5px;
@@ -38,7 +37,7 @@ export const BeginBooking = ({
   const currentDate = new Date().toISOString().split("T")[0];
 
   return (
-    <>
+    <div className="BeginBookDiv">
       <div>
         <StyledLabel htmlFor="restaurantId">Restaurant ID</StyledLabel>
         <StyledInput
@@ -80,6 +79,6 @@ export const BeginBooking = ({
           onChange={handleInputChange}
         />
       </div>
-    </>
+    </div>
   );
 };
