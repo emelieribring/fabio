@@ -3,11 +3,11 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
-import { createBooking } from "../services/blockchain.js";
 import './Booking.css';
 import styled from "styled-components";
 
-import {
+// import { createBooking } from "../services/blockchain.js";
+// import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
@@ -26,10 +26,15 @@ export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [partySize, setPartySize] = useState("");
   const [isAvailable, setIsAvailable] = useState(null);
   const [bookingComplete, setBookingComplete] = useState(false);
   const [bookingMessage, setBookingMessage] = useState(null);
+  const [gdprAccepted, setGdprAccepted] = useState(false);
+  const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
 
   const timeSlots = [
     { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
@@ -102,16 +107,26 @@ export const Booking = () => {
         restaurantId={restaurantId}
         date={date}
         timeSlots={timeSlots}
+        setAvailabilityChecked={setAvailabilityChecked}
       />
       {isAvailable && !bookingComplete && (
         <>
-          <CheckoutForm />
+          <CheckoutForm
+            name={name}
+            setName={setName}
+            email={email}
+            setEmail={setEmail}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            gdprAccepted={gdprAccepted}
+            setGdprAccepted={setGdprAccepted}
+          />
 
           <FinishBooking
             restaurantId={restaurantId}
-            name=""
-            email=""
-            phoneNumber=""
+            name={name}
+            email={email}
+            phoneNumber={phoneNumber}
             date={date}
             time={time}
             partySize={partySize}

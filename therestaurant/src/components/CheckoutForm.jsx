@@ -39,12 +39,35 @@ const StyledLabel = styled.label`
 
 export const CheckoutForm = ({
   name,
+  setName,
   email,
+  setEmail,
   phoneNumber,
+  setPhoneNumber,
   gdprAccepted,
-  handleInputChange,
-  handleGdprChange,
+  setGdprAccepted,
 }) => {
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+
+    switch (name) {
+      case "name":
+        setName(value);
+        break;
+      case "email":
+        setEmail(value);
+        break;
+      case "phoneNumber":
+        setPhoneNumber(value);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const handleGdprChange = (e) => {
+    setGdprAccepted(e.target.checked);
+  };
   return (
     <StyledDiv>
       <div>
