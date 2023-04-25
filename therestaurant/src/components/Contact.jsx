@@ -4,7 +4,6 @@ import './Contact.css';
 const StyledContactFont = styled.h1`
     font-size: 60px;
     color: #fff;
-    top: -60px;
     font-family: Kiona;
     position: relative;
     align-self: center;
@@ -16,10 +15,8 @@ const StyledContactFont = styled.h1`
 
 const StyledFormDiv = styled.form`
     position: relative;
-    left:5%;
     width: 400px;
     height: 370px;
-    top: -8%;
     display: flex;
     flex-direction: column;
     border-top: 1px solid #fff;
@@ -27,63 +24,62 @@ const StyledFormDiv = styled.form`
     padding: 5px;
 
     @media only screen and (min-width: 768px) {
-        left: 28.5%;
         width: 570px;
         height: 370px;
-        top: -10%;
+        top: -50px;
     }
 `;
 
 const StyledEmailInput = styled.input.attrs({ type: "email" })`
-  width: 350px;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
+    width: 350px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    margin: 5px;
 
   @media only screen and (min-width: 768px) {
-        width: 105%;
+        width: 525px;
     }
 `;
 
 const StyledNameInput = styled.input.attrs({ type: "email" })`
   width: 40%;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
+ padding: 10px;
+ font-size: 16px;
+ border-radius: 5px;
+ border: 1px solid gray;
+ margin: 5px;
 
   @media only screen and (min-width: 768px) {
-        width: 43%;
+        width: 245px;
     }
 `;
 
 const StyledMessageInput = styled.input.attrs({ type: "email" })`
-  width: 350px;
-  height: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
+    width: 350px;
+    height: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: 1px solid gray;
+    margin: 5px;
 
   @media only screen and (min-width: 768px) {
-        width: 105%;
+        width: 525px;
     }
 `;
 
 const SendBtn = styled.button`
     width: 375px;
-    height: 40px;
-    position: relative;
-    left: 1%;
-    padding: 10px;
-    font-size: 16px;
-    border-radius: 5px;
-    border: 1px solid gray;
-    font-family: Kiona;
+   height: 40px;
+   position: relative;
+   left: 1%;
+   padding: 10px;
+   font-size: 16px;
+   border-radius: 5px;
+   border: 1px solid gray;
+   font-family: Kiona;
 
     @media only screen and (min-width: 768px) {
         width: 549px;
@@ -91,22 +87,22 @@ const SendBtn = styled.button`
 `;
 
 const FooterContact = styled.div`
-    width: 100vw;
-    height: 30vh;
-    background-color: #000;
-    position: absolute;
-    bottom: -100vh;
-    opacity: 60%;
-    display: flex;   
-    justify-content: space-between; 
+   width: 100vw;
+   height: 30vh;
+   background-color: #000;
+   position: absolute;
+   bottom: -100vh;
+   opacity: 60%;
+   display: flex;  
+   justify-content: space-between;
 `;
 
 
 const FooterFont = styled.p`
-    color: #fff;
-    font-size: 15px;
-    margin: 40px;
-    font-family: Kiona;
+   color: #fff;
+   font-size: 15px;
+   margin: 40px;
+   font-family: Kiona;
 
     @media only screen and (min-width: 768px) {
         font-size: 20px;

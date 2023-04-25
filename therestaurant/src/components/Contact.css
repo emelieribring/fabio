@@ -1,9 +1,10 @@
 .backgroundContract{
-    width: 100vw;
-    height: 200vh;
-    background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
-    display: flex;
-    flex-direction: column;
+   width: 100vw;
+   height: 200vh;
+   background: linear-gradient(120deg ,  #B2B7AF, #D7C9A7 );
+   display: flex;
+   flex-direction: column;
+   justify-items: center;
 }
 
 .restaurantPhoto{
