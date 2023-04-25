@@ -3,27 +3,41 @@ import styled from "styled-components";
 import './Booking.css';
 
 
-const StyledInput = styled.input`
-  width: 400px;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
+const BeginBackground = styled.div`
+   display: flex;
 `;
+
+
+const BeginStyled = styled.div`
+   align-self: center;
+`;
+
+
+const StyledInput = styled.input`
+ width: 300px;
+ height: 100%;
+ padding: 10px;
+ font-size: 16px;
+ border-radius: 5px;
+ border: 1px solid gray;
+ margin: 5px;
+`;
+
 
 const StyledSelect = styled.select`
-  width: 400px;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
+ width: 323px;
+ height: 100%;
+ padding: 10px;
+ font-size: 16px;
+ border-radius: 5px;
+ border: 1px solid gray;
+ margin: 5px;
 `;
 
+
 const StyledLabel = styled.label`
-    font-family: Kiona;
-    color: #fff;
+   font-family: Kiona;
+   color: #fff;
 `;
 
 export const BeginBooking = ({

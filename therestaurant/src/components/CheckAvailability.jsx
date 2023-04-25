@@ -6,26 +6,38 @@ import {
 } from "../services/blockchain.js";
 import { Booking} from "./Booking";
 
-const StyledCheckBtn = styled.button`
-  width: 300px;
-  height: 50px;
-  padding: 10px;
-  left: -35px;
-  position: relative;
-  align-self: center;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 20px;
-  font-family: Kiona;
-  color: #000;
+
+const StyledDivAvailability = styled.div`
+   display: flex;
+   flex-direction: column;
+   width: 100vw;
+   justify-content: center;
 `;
 
+
+const StyledCheckBtn = styled.button`
+ width: 200px;
+ height: 50px;
+ padding: 10px;
+ position: relative;
+ align-self: center;
+ font-size: 16px;
+ border-radius: 5px;
+ border: 1px solid gray;
+ margin: 20px;
+ font-family: Kiona;
+ color: #000;
+ left: -10px;
+`;
+
+
 const StyledP = styled.p`
-    font-family: Kiona;
-    color: #fff;
-    align-self: center;
-    font-size: 30px;
+   font-family: Kiona;
+   color: #fff;
+   align-self: center;
+   font-size: 30px;
+   position: relative;
+   left: -10px;
 `;
 
 
