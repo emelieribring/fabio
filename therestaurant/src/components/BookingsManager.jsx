@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
 import { fetchBookings } from "./FetchBookings.jsx";
-import { getWeb3 } from "../services/blockchain.js"; // in order to fix MetaMask error when user denies MetaMask transaction to be executed
+// import { getWeb3 } from "../services/blockchain.js"; // in order to fix MetaMask error when user denies MetaMask transaction to be executed
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
@@ -32,7 +32,10 @@ export const BookingsManager = () => {
         console.error(error);
       }
     };
-    
+
+
+ // Had to remove this fix as it generated trouble with the regular deleting functiuonality. Check again if we have all the time of the universe left?   
+
 /* // fixing MetaMask error when not completing deletion operation
  const handleDeleteBooking = async (id) => {
    try {
@@ -51,6 +54,8 @@ export const BookingsManager = () => {
    }
  };
  */
+
+
   const DeleteBtn = ({ id, handleDeleteBooking }) => {
     const handleClick = async () => {
       try {

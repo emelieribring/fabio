@@ -31,6 +31,8 @@ export const EditBooking = ({ handleEdit, booking }) => {
   const [isAvailable, setIsAvailable] = useState(null);
   const [isOtherFieldsChanged, setIsOtherFieldsChanged] = useState(false);
 
+  const [availabilityChecked, setAvailabilityChecked] = useState(false);
+
   // debounce input for "name" so it doesn't log c ca cat cath cathy in the console
   const debouncedName = useDebounce(uncommittedName, 50);
 
@@ -105,6 +107,7 @@ const timeSlots = [
         date,
         timeSlots,
       });
+      setAvailabilityChecked(false);
     }
   };
 
@@ -118,7 +121,7 @@ const timeSlots = [
       return true;
     }
 
-    return isAvailable && name.trim();
+    return isAvailable && name.trim() && availabilityChecked;
   };
 
  return (
@@ -186,6 +189,7 @@ const timeSlots = [
            restaurantId={booking.restaurantId}
            date={date}
            timeSlots={timeSlots}
+           setAvailabilityChecked={setAvailabilityChecked}
          />
 
          <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
