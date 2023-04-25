@@ -10,6 +10,7 @@ import {
   connectToBlockchain,
 } from "../services/blockchain.js";
 
+
 export const timeSlots = [
   { id: 1, label: "18:00 - 21:00", start: 1800, end: 2100 },
   { id: 2, label: "21:00 - 24:00", start: 2100, end: 2400 },
@@ -19,10 +20,14 @@ export const Booking = () => {
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
   const [partySize, setPartySize] = useState("");
   const [isAvailable, setIsAvailable] = useState(null);
   const [bookingComplete, setBookingComplete] = useState(false);
   const [bookingMessage, setBookingMessage] = useState(null);
+const [gdprAccepted, setGdprAccepted] = useState(false);
 
   const timeSlots = [
     { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
@@ -96,13 +101,22 @@ export const Booking = () => {
       />
       {isAvailable && !bookingComplete && (
         <>
-          <CheckoutForm />
+          <CheckoutForm
+            name={name}
+            setName={setName}
+            email={email}
+            setEmail={setEmail}
+            phoneNumber={phoneNumber}
+            setPhoneNumber={setPhoneNumber}
+            gdprAccepted={gdprAccepted}
+            setGdprAccepted={setGdprAccepted}
+          />
 
           <FinishBooking
             restaurantId={restaurantId}
-            name=""
-            email=""
-            phoneNumber=""
+            name={name}
+            email={email}
+            phoneNumber={phoneNumber}
             date={date}
             time={time}
             partySize={partySize}

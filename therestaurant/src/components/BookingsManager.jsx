@@ -23,7 +23,17 @@ export const BookingsManager = () => {
     return bookings.filter((booking) => booking.id !== id);
   };
 
-// fixing MetaMask error when not completing deletion operation
+    const handleDeleteBooking = async (id) => {
+      try {
+        await deleteBooking(id);
+        const updatedBookings = filterOutBooking(bookings, id);
+        setBookings(updatedBookings);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    
+/* // fixing MetaMask error when not completing deletion operation
  const handleDeleteBooking = async (id) => {
    try {
      const web3Instance = await getWeb3();
@@ -40,7 +50,7 @@ export const BookingsManager = () => {
      console.error(error);
    }
  };
-
+ */
   const DeleteBtn = ({ id, handleDeleteBooking }) => {
     const handleClick = async () => {
       try {
