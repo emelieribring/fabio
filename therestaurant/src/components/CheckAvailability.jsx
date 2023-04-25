@@ -3,6 +3,7 @@ import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
+import { Booking} from "./Booking";
 
 export const CheckAvailability = ({
   isAvailable,
@@ -12,6 +13,7 @@ export const CheckAvailability = ({
   restaurantId,
   date,
   timeSlots,
+  setAvailabilityChecked,
 }) => {
   const handleCheckAvailability = async () => {
     if (!restaurantId || !partySize || !timeSlots || !date) {
@@ -46,6 +48,7 @@ export const CheckAvailability = ({
           partySize
         );
         setIsAvailable(available);
+        setAvailabilityChecked(true);
         if (!available) {
           const formattedTime = `${selectedTimeSlot.start.slice(
             0,

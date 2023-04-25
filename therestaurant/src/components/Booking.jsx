@@ -3,7 +3,7 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
-import { createBooking } from "../services/blockchain.js";
+// import { createBooking } from "../services/blockchain.js";
 // import './Booking.css';
 import {
   checkAvailability,
@@ -28,6 +28,7 @@ export const Booking = () => {
   const [bookingComplete, setBookingComplete] = useState(false);
   const [bookingMessage, setBookingMessage] = useState(null);
 const [gdprAccepted, setGdprAccepted] = useState(false);
+const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
 
   const timeSlots = [
     { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
@@ -98,6 +99,7 @@ const [gdprAccepted, setGdprAccepted] = useState(false);
         restaurantId={restaurantId}
         date={date}
         timeSlots={timeSlots}
+        setAvailabilityChecked={setAvailabilityChecked}
       />
       {isAvailable && !bookingComplete && (
         <>
