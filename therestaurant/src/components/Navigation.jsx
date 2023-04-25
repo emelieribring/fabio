@@ -7,7 +7,7 @@ export const Navigation = ({ setIsOpen }) => {
         <nav>
             <ul>
                 <li><NavLink to={"/"} onClick={() => setIsOpen(false)}>Home</NavLink></li>
-                <li><NavLink to={"/booking"} onClick={() => setIsOpen(false)}>Booking</NavLink></li>
+                <li><NavLink to={"/bookingcustomer"} onClick={() => setIsOpen(false)}>Booking</NavLink></li>
                 <li><NavLink to={"/menu"} onClick={() => setIsOpen(false)}>Menu</NavLink></li>
                 <li><NavLink to={"/contact"} onClick={() => setIsOpen(false)}>Contact</NavLink></li>
             </ul>
