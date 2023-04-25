@@ -2,23 +2,6 @@
 
 import React from "react";
 import { createBooking } from "../services/blockchain";
-import styled from "styled-components";
-
-const StyledBtnBook = styled.button`
-  width: 300px;
-  height: 100%;
-  padding: 10px;
-  font-size: 16px;
-  border-radius: 5px;
-  border: 1px solid gray;
-  margin: 5px;
-  position: relative;
-  left: 35%;
-  top: 100%;
-  font-family: Kiona;
-  color: #000;
-`;
-
 
 export const FinishBooking = ({
   restaurantId,
@@ -63,10 +46,12 @@ export const FinishBooking = ({
           partySize
         );
         setBookingMessage(
-          `Hi! We have received your booking for ${date} and ${time.slice(
+          `Hi! We have received your booking for ${date} at ${time.slice(
             0,
             2
-          )}:${time.slice(2)}. Welcome!`
+          )}:${time.slice(2)}. We have reserved ${Math.ceil(
+            partySize / 6
+          )} table(s) for your party of ${partySize}. Welcome!`
         );
         console.log("Booking created:", result);
       }
@@ -80,7 +65,7 @@ export const FinishBooking = ({
 
   return (
     <form onSubmit={handleSubmit}>
-      <StyledBtnBook type="submit">Book</StyledBtnBook>
+      <button type="submit">Book</button>
     </form>
   );
 };
