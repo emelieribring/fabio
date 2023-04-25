@@ -151,7 +151,8 @@ const timeSlots = [
          <div>
            <label htmlFor="date">Date</label>
            <input
-             type="text"
+           // type="text"
+             type="date" // so that we can have the default calendar here as well
              name="date"
              value={date}
              onChange={handleChange}

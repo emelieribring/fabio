@@ -3,7 +3,7 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
-import { createBooking } from "../services/blockchain.js";
+// import { createBooking } from "../services/blockchain.js";
 // import './Booking.css';
 import {
   checkAvailability,
