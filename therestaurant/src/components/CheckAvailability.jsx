@@ -11,7 +11,7 @@ const StyledDivAvailability = styled.div`
     display: flex;
     position: relative;
     flex-direction: column;
-    width: 400px;
+    width: 100vw;
     align-self: center;
 `;
 
@@ -28,7 +28,6 @@ const StyledCheckBtn = styled.button`
  margin: 20px;
  font-family: Kiona;
  color: #000;
- left: -30px;
 `;
 
 

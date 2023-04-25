@@ -6,7 +6,7 @@ import styled from "styled-components";
 
 const StyledDivBook = styled.div`
   display: flex;
-  width: 200px;
+  width: 100vw;
   justify-content: center;
 `;
 
@@ -15,6 +15,7 @@ const StyledFormBook = styled.form`
     display: flex;
     align-self: center;
     width: 200px;
+    margin-top: 20px;
 `;
 
 

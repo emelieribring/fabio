@@ -5,8 +5,8 @@ import './Booking.css';
 
 const BeginBackground = styled.div`
    display: flex;
+   justify-content: center;
 `;
-
 
 const BeginStyled = styled.div`
    align-self: center;

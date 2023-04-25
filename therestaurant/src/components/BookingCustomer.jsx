@@ -14,9 +14,7 @@ export const BookingCustomer = () => {
 
     return(
     <div className="bookingDiv">
-            <BookingFormDiv>
-                <Booking isAdmin={false}/>
-            </BookingFormDiv>
+        <Booking isAdmin={false}/>
     </div>
     )
 };
