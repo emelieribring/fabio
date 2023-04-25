@@ -5,11 +5,16 @@ import styled from "styled-components";
 const StyledDiv = styled.div`
     display: flex;
     flex-direction: column;
-    width: 440px;
-    align-self: center;
+    width: 100vw;
+    justify-content: center;
+`;
+
+const StyledCheckForm = styled.div`
+    width: 250px;
     position: relative;
-    top: 50px;
-    left: 5%;
+    display: flex;
+    flex-direction: column;
+    align-self: center;
 `;
 
 const StyledInput = styled.input`
@@ -19,7 +24,6 @@ const StyledInput = styled.input`
   font-size: 16px;
   border-radius: 5px;
   border: 1px solid gray;
-  margin: 5px;
 `;
 
 const StyledInputGDPR = styled.input`
@@ -70,6 +74,7 @@ export const CheckoutForm = ({
   };
   return (
     <StyledDiv>
+      <StyledCheckForm>
       <div>
         <StyledLabel htmlFor="name">Name</StyledLabel><br></br>
         <StyledInput
@@ -106,6 +111,7 @@ export const CheckoutForm = ({
           onChange={handleGdprChange}
         />
       </div>
+      </StyledCheckForm>
     </StyledDiv>
   );
 };

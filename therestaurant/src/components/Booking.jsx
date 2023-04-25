@@ -3,19 +3,19 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
-import './Booking.css';
-import styled from "styled-components";
-
 import { createBooking } from "../services/blockchain.js";
+import styled from "styled-components";
 import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
 
-const BookingFormDiv = styled.div`
-      position: relative;
-      align-self: center;
-  `;
+
+const BookingsFont = styled.div`
+  display: flex;
+  width: 100vw;
+  justify-content: center;
+`;
 
 export const Booking = (Admin) => {
 
@@ -33,7 +33,6 @@ const [bookingComplete, setBookingComplete] = useState(false);
 const [bookingMessage, setBookingMessage] = useState(null);
 const [gdprAccepted, setGdprAccepted] = useState(false);
 const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
-
 
 
 const timeSlots = [
@@ -85,8 +84,8 @@ const handleBooking = async () => {
 };
 
 return (
-  <div className="bookingDiv">
-    {!isitAdmin && (<h1>Book a table</h1>)}
+  <div>
+    {!isitAdmin && (<BookingsFont><h1>Book a table</h1></BookingsFont>)}
     <BeginBooking
       restaurantId={restaurantId}
       setRestaurantId={setRestaurantId}

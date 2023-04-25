@@ -2,6 +2,37 @@
 
 import React from "react";
 import { createBooking } from "../services/blockchain";
+import styled from "styled-components";
+
+const StyledDivBook = styled.div`
+  display: flex;
+  width: 100vw;
+  justify-content: center;
+`;
+
+
+const StyledFormBook = styled.form`
+    display: flex;
+    align-self: center;
+    width: 200px;
+    margin-top: 20px;
+`;
+
+
+const StyledBtnBook = styled.button`
+ width: 200px;
+ height: 50px;
+ padding: 10px;
+ font-size: 16px;
+ border-radius: 5px;
+ border: 1px solid gray;
+ position: relative;
+ align-self: center;
+ top: 100%;
+ font-family: Kiona;
+ color: #000;
+ left: -10px;
+`;
 
 export const FinishBooking = ({
   restaurantId,
@@ -64,8 +95,10 @@ export const FinishBooking = ({
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <button type="submit">Book</button>
-    </form>
-  );
+    <StyledDivBook>
+      <StyledFormBook onSubmit={handleSubmit}>
+        <StyledBtnBook type="submit">Book</StyledBtnBook>
+      </StyledFormBook>
+    </StyledDivBook>
+  ); 
 };
