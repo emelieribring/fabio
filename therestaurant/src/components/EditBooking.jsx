@@ -36,6 +36,7 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
 
   // debounce input for "name" so it doesn't log c ca cat cath cathy in the console
   const debouncedName = useDebounce(uncommittedName, 50);
+  const currentDate = new Date().toISOString().split("T")[0];
 
   useEffect(() => {
     setName(debouncedName);
@@ -155,6 +156,7 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
              value={date}
              onChange={handleChange}
              className="editInput"
+             min={currentDate}
            />
          </div>
          <div>
