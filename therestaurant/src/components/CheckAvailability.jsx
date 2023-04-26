@@ -50,6 +50,7 @@ export const CheckAvailability = ({
   date,
   timeSlots,
   setAvailabilityChecked,
+  handleNewSearch
 }) => {
   const handleCheckAvailability = async () => {
     if (!restaurantId || !partySize || !timeSlots || !date) {
@@ -85,6 +86,7 @@ export const CheckAvailability = ({
         );
         setIsAvailable(available);
         setAvailabilityChecked(true);
+        handleNewSearch();
         if (!available) {
           const formattedTime = `${selectedTimeSlot.start.slice(
             0,

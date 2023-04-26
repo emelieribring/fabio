@@ -69,6 +69,7 @@ export const CheckoutForm = ({
     }
   };
 
+  
   const handleGdprChange = (e) => {
     setGdprAccepted(e.target.checked);
   };
