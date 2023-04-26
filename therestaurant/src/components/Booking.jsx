@@ -3,6 +3,7 @@ import { BeginBooking } from "./BeginBooking";
 import { CheckoutForm } from "./CheckoutForm";
 import { CheckAvailability } from "./CheckAvailability";
 import { FinishBooking } from "./FinishBooking";
+import { timeSlots } from "./Timeslot";
 import { createBooking } from "../services/blockchain.js";
 import styled from "styled-components";
 import {
@@ -32,10 +33,7 @@ export const Booking = (Admin) => {
   const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
   const [bookingSuccessful, setBookingSuccessful] = useState(false);
 
-  const timeSlots = [
-    { id: 1, label: "18:00 - 21:00", start: "1800", end: "2100" },
-    { id: 2, label: "21:00 - 00:00", start: "2100", end: "2400" },
-  ];
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
