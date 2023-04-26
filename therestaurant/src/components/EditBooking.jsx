@@ -21,7 +21,7 @@ const useDebounce = (value, delay) => {
   return debouncedValue;
 };
 
-export const EditBooking = ({ handleEdit, booking }) => {
+export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
@@ -103,6 +103,7 @@ export const EditBooking = ({ handleEdit, booking }) => {
         restaurantId: booking.restaurantId,
         date,
         timeSlots,
+        handleNewSearch
       });
       setAvailabilityChecked(false);
     }

@@ -42,7 +42,6 @@ export const FinishBooking = ({
   time,
   partySize,
   setIsAvailable,
-  bookingMessage,
   setBookingMessage,
   setBookingComplete,
 }) => {
@@ -64,7 +63,7 @@ export const FinishBooking = ({
         phoneNumber,
         date,
         parseFloat(time),
-        partySize
+        partySize,
       );
       if (result) {
         let message;

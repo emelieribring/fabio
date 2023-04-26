@@ -86,7 +86,10 @@ export const CheckAvailability = ({
         );
         setIsAvailable(available);
         setAvailabilityChecked(true);
-        handleNewSearch();
+        if (typeof handleNewSearch === "function") {
+          handleNewSearch();
+        }
+
         if (!available) {
           const formattedTime = `${selectedTimeSlot.start.slice(
             0,
