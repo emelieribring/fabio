@@ -96,6 +96,8 @@ export const BookingsManager = () => {
         handleDeleteBooking={handleDeleteBooking}
         handleEdit={handleEdit}
       />
+      
+      
     </table>
   );
 };

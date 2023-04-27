@@ -135,38 +135,56 @@ export const checkAvailability = async (
   restaurantId,
   date,
   time,
-  partySize
+  partySize,
+  editingBookingId = null,
+  isNewBooking = false
 ) => {
   try {
     const allBookingIds = await contract.methods
       .getBookings(restaurantId)
       .call();
+
+    console.log("All Booking Ids:", allBookingIds);
+    console.log("Order being edited:", editingBookingId);
     const bookings = await Promise.all(
       allBookingIds.map(async (bookingId) => {
         return await contract.methods.bookings(bookingId).call();
       })
     );
 
-    const filteredBookings = bookings.filter(
-      (booking) =>
-        booking.date === date && Number(booking.time) === Number(time)
-    );
+    console.log("All Bookings:", bookings); // Log all bookings
 
+    // filter out the booking being edited or not, depending on isNewBooking value
+    const filteredBookings = isNewBooking
+      ? bookings
+      : bookings.filter(
+          (booking) => String(booking.id) !== String(editingBookingId)
+        );
+
+    console.log("Filtered Bookings:", filteredBookings);
     let totalTablesUsed = 0;
 
     filteredBookings.forEach((booking) => {
-      totalTablesUsed += calculateTablesUsed(booking.numberOfGuests);
+      totalTablesUsed += Math.ceil(booking.numberOfGuests / 6);
     });
+
+    console.log("Total Tables Used:", totalTablesUsed); // Log total tables used
 
     const totalTables = 15;
     const availableTables = totalTables - totalTablesUsed;
-    const tablesRequired = calculateTablesUsed(partySize);
+
+    console.log("Available Tables:", availableTables); // Log available tables
+
+    const tablesRequired = Math.ceil(partySize / 6);
 
     return availableTables >= tablesRequired;
   } catch (error) {
     console.error(error);
   }
 };
+
+
+
 
 // EXTRACT ALL BOOKINGS FOR ADMIN
 export const getBookings = async (contract, restaurantId) => {
