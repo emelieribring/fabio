@@ -65,6 +65,8 @@ export const BookingsManager = () => {
       );
       console.log(result);
 
+      let result = await editBooking(id, numberOfGuests, name, date, time);
+
       // update list after edit
       const updatedBookings = bookings.map((booking) =>
         booking.id === id
@@ -77,7 +79,6 @@ export const BookingsManager = () => {
       console.error(error);
     }
   };
-
 
   return (
     <table>
