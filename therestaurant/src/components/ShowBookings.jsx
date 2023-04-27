@@ -25,9 +25,10 @@ export const ShowBookings = ({ bookings, DeleteBtn, handleDeleteBooking, handleE
               phone={booking.phone}
               handleDeleteBooking={handleDeleteBooking}
             />
-            <EditBooking 
-            booking={booking}
-            handleEdit={handleEdit}
+            <EditBooking
+              bookingId={booking.id}
+              booking={booking}
+              handleEdit={handleEdit}
             />
           </td>
         </tr>

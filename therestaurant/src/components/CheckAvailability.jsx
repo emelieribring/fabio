@@ -4,8 +4,6 @@ import {
   checkAvailability,
   connectToBlockchain,
 } from "../services/blockchain.js";
-import { Booking} from "./Booking";
-
 
 const StyledDivAvailability = styled.div`
     display: flex;
@@ -50,7 +48,8 @@ export const CheckAvailability = ({
   date,
   timeSlots,
   setAvailabilityChecked,
-  handleNewSearch
+  handleNewSearch,
+  isNewBooking = true,
 }) => {
   const handleCheckAvailability = async () => {
     if (!restaurantId || !partySize || !timeSlots || !date) {
@@ -82,7 +81,7 @@ export const CheckAvailability = ({
           restaurantId,
           date,
           selectedTimeSlot.start,
-          partySize
+          partySize,
         );
         setIsAvailable(available);
         setAvailabilityChecked(true);
@@ -133,5 +132,5 @@ export const CheckAvailability = ({
         </StyledP>
       )}
     </StyledDivAvailability>
-  ); 
+  );
 };

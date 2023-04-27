@@ -2,9 +2,8 @@ import React, { useState, useCallback, useEffect } from "react";
 import "./EditBooking.css";
 import { CheckAvailability } from "./CheckAvailability";
 import { timeSlots } from "./Timeslot";
-// import {timeSlots} from "./Booking"; // instead of hard-coding at two different locations
+import { checkAvailability, connectToBlockchain } from "../services/blockchain";
 
-// custom hook for debounce
 const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
 
@@ -21,7 +20,68 @@ const useDebounce = (value, delay) => {
   return debouncedValue;
 };
 
-export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
+const useAvailabilityCheck = (
+  contract,
+  bookingId,
+  partySize,
+  date,
+  time,
+  restaurantId,
+  setIsAvailable,
+  setAvailabilityChecked,
+  availabilityChecked
+) => {
+  useEffect(() => {
+    const checkForSlots = async () => {
+
+      // checkpoint because I'm really getting brainf*cked
+      console.log("Inside useAvailabilityCheck, bookingId:", bookingId); 
+      
+      const result = await checkAvailability(
+        contract,
+        restaurantId,
+        date,
+        time,
+        partySize,
+        bookingId,
+        false // we are in Edit mode: see const filteredBookings = isNewBooking in blockchain.js
+      );
+
+      setIsAvailable(result);
+      setAvailabilityChecked(true);
+    };
+
+    if (
+      contract &&
+      partySize &&
+      date &&
+      time &&
+      restaurantId &&
+      !availabilityChecked
+    ) {
+      checkForSlots();
+    }
+  }, [
+    contract,
+    bookingId,
+    partySize,
+    date,
+    time,
+    restaurantId,
+    setIsAvailable,
+    setAvailabilityChecked,
+    availabilityChecked,
+  ]);
+};
+
+
+
+export const EditBooking = ({
+  bookingId,
+  handleEdit,
+  booking,
+  handleNewSearch,
+}) => {
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
@@ -34,13 +94,36 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
 
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
 
-  // debounce input for "name" so it doesn't log c ca cat cath cathy in the console
   const debouncedName = useDebounce(uncommittedName, 50);
   const currentDate = new Date().toISOString().split("T")[0];
+
+
+
+  const [contract, setContract] = useState(null);
+  useEffect(() => {
+    const connect = async () => {
+      const { contract } = await connectToBlockchain();
+      setContract(contract);
+    };
+    connect();
+  }, []);
+
 
   useEffect(() => {
     setName(debouncedName);
   }, [debouncedName]);
+
+useAvailabilityCheck(
+  contract,
+  bookingId,
+  numberOfGuests,
+  date,
+  time,
+  booking.restaurantId,
+  setIsAvailable,
+  setAvailabilityChecked,
+  availabilityChecked
+);
 
 
   const handleSubmit = async (e) => {
@@ -54,7 +137,7 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
         time
       );
       console.log(result);
-      setShowForm(false); // Close the form
+      setShowForm(false);
       setIsAvailable(null);
       setIsOtherFieldsChanged(false);
       return result;
@@ -95,24 +178,14 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
           console.log(value);
         }
       }
-      // check availability only when there's a change in time slot, date, or party size, but not name!
-      CheckAvailability({
-        isAvailable,
-        setIsAvailable,
-        partySize: numberOfGuests,
-        time,
-        restaurantId: booking.restaurantId,
-        date,
-        timeSlots,
-        handleNewSearch
-      });
+
       setAvailabilityChecked(false);
     }
   };
 
-  const showEditForm = (event) => {
+  const showEditForm = (event, bookingId) => {
     event.preventDefault();
-    setShowForm(!showForm);
+    setShowForm(showForm ? false : bookingId);
   };
 
   const isSaveEnabled = () => {
@@ -123,82 +196,84 @@ export const EditBooking = ({ handleEdit, booking, handleNewSearch }) => {
     return isAvailable && name.trim() && availabilityChecked;
   };
 
- return (
-   <div>
-     <form>
-       <button onClick={showEditForm}>Edit</button>
-     </form>
+  return (
+    <div>
+      <form>
+        <button onClick={(event) => showEditForm(event, booking.id)}>
+          Edit
+        </button>
+      </form>
 
-     {showForm && (
-       <form
-         style={{
-           border: "1px solid darkgrey",
-           borderRadius: "5px",
-           padding: "16px",
-         }}
-       >
-         <div>
-           <label htmlFor="name">Name</label>
-           <input
-             type="text"
-             name="name"
-             value={name}
-             onChange={(event) => setUncommittedName(event.target.value)}
-             className="editInput"
-           />
-         </div>
-         <div>
-           <label htmlFor="date">Date</label>
-           <input
-           // type="text"
-             type="date" // so that we can have the default calendar here as well
-             name="date"
-             value={date}
-             onChange={handleChange}
-             className="editInput"
-             min={currentDate}
-           />
-         </div>
-         <div>
-           <label htmlFor="time">Time</label>
-           <select name="time" value={time} onChange={handleChange}>
-             <option value="">Select time slot</option>
-             {timeSlots.map((slot) => (
-               <option key={slot.id} value={String(slot.start)}>
-                 {slot.label}
-               </option>
-             ))}
-           </select>
-         </div>
-         <div>
-           <label htmlFor="numberOfGuests">Party size</label>
-           <input
-             type="number"
-             min="0"
-             step="1"
-             name="numberOfGuests"
-             value={numberOfGuests}
-             onChange={handleChange}
-             className="editInput"
-           />
-         </div>
-         <CheckAvailability
-           isAvailable={isAvailable}
-           setIsAvailable={setIsAvailable}
-           partySize={numberOfGuests}
-           time={time}
-           restaurantId={booking.restaurantId}
-           date={date}
-           timeSlots={timeSlots}
-           setAvailabilityChecked={setAvailabilityChecked}
-         />
+      {showForm && (
+        <form
+          style={{
+            border: "1px solid darkgrey",
+            borderRadius: "5px",
+            padding: "16px",
+          }}
+        >
+          <div>
+            <label htmlFor="name">Name</label>
+            <input
+              type="text"
+              name="name"
+              value={name}
+              onChange={(event) => setUncommittedName(event.target.value)}
+              className="editInput"
+            />
+          </div>
+          <div>
+            <label htmlFor="date">Date</label>
+            <input
+              // type="text"
+              type="date" // so that we can have the default calendar here as well
+              name="date"
+              value={date}
+              onChange={handleChange}
+              className="editInput"
+              min={currentDate}
+            />
+          </div>
+          <div>
+            <label htmlFor="time">Time</label>
+            <select name="time" value={time} onChange={handleChange}>
+              <option value="">Select time slot</option>
+              {timeSlots.map((slot) => (
+                <option key={slot.id} value={String(slot.start)}>
+                  {slot.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="numberOfGuests">Party size</label>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              name="numberOfGuests"
+              value={numberOfGuests}
+              onChange={handleChange}
+              className="editInput"
+            />
+          </div>
+          {/* <CheckAvailability
+            isAvailable={isAvailable}
+            setIsAvailable={setIsAvailable}
+            partySize={numberOfGuests}
+            time={time}
+            restaurantId={booking.restaurantId}
+            date={date}
+            timeSlots={timeSlots}
+            setAvailabilityChecked={setAvailabilityChecked}
+          /> */}
 
-         <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
-           Save
-         </button>
-         <button onClick={handleCancel}>Cancel</button>
-       </form>
-     )}
-   </div>
- );
-}
+          <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
+            Save
+          </button>
+          <button onClick={handleCancel}>Cancel</button>
+        </form>
+      )}
+    </div>
+  );
+};

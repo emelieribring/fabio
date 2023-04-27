@@ -32,8 +32,8 @@ export const Booking = (Admin) => {
   const [gdprAccepted, setGdprAccepted] = useState(false);
   const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
   const [bookingSuccessful, setBookingSuccessful] = useState(false);
-
-
+const [isNewBooking, setIsNewBooking] = useState(true);
+//const [editingBookingId, setEditingBookingId]=useState(null);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -64,7 +64,7 @@ export const Booking = (Admin) => {
   };
 
   const handleBooking = async () => {
-    const result = await FinishBooking({
+    const result = FinishBooking({
       restaurantId,
       name,
       email,
@@ -109,6 +109,8 @@ export const Booking = (Admin) => {
         handleInputChange={handleInputChange}
       />
       <CheckAvailability
+        isNewBooking={isNewBooking}
+      //editingBookingId={editingBookingId}
         isAvailable={isAvailable}
         setIsAvailable={setIsAvailable}
         partySize={partySize}
@@ -118,6 +120,7 @@ export const Booking = (Admin) => {
         timeSlots={timeSlots}
         setAvailabilityChecked={setAvailabilityChecked}
         handleNewSearch={handleNewSearch}
+        
       />
       {isAvailable && !bookingComplete && (
         <>
