@@ -95,23 +95,30 @@ export const createBooking = async (
   phoneNumber,
   date,
   time,
-  partySize
+  partySize,
+  gdprAccepted
 ) => {
   const web3 = await getWeb3();
   const accounts = await web3.eth.getAccounts();
   const contract = await getContract(web3);
+  const concatenatedInfo = `${name}|${email}|${phoneNumber}`;
+  
+console.log(`Concatenated Info: ${concatenatedInfo}`);
+
+
 
   try {
     const result = await contract.methods
       .createBooking(
         partySize,
-        name,
-        date, // date (in Unix timestamp format)
-        time, // time (in hours, from 0 to 23)
+        concatenatedInfo,
+        date, 
+        time, 
         restaurantId
       )
       .send({ from: accounts[0] });
 
+     
     const tablesUsed = calculateTablesUsed(partySize);
 
     console.log(
@@ -122,6 +129,7 @@ export const createBooking = async (
     console.error(error);
   }
 };
+
 
 // CHECK TABLE AVAILABILITY BEFORE ENABLING BOOKING
 const calculateTablesUsed = (partySize) => {
@@ -175,11 +183,15 @@ export const checkAvailability = async (
     });
 
     console.log("Total Tables Used:", totalTablesUsed); // Log total tables used
+    console.log("Tables Locked Up:", totalTablesUsed); // Log parallel bookings by everyone but "editingBookingId"
 
     const totalTables = 15;
     const availableTables = totalTables - totalTablesUsed;
+    const availableSeats = availableTables * 6;
 
     console.log("Available Tables:", availableTables); // Log available tables
+    console.log("Max Table Allowance:", availableTables);
+    console.log("Max Party Size:", availableSeats); // Log available tables: if 7 tables are available, it means I can go up to 42, regardless of current partySize
 
     const tablesRequired = Math.ceil(partySize / 6);
 
@@ -195,6 +207,8 @@ export const checkAvailability = async (
 // EXTRACT ALL BOOKINGS FOR ADMIN
 export const getBookings = async (contract, restaurantId) => {
   try {
+    
+
     const bookingIds = await contract.methods.getBookings(restaurantId).call();
     const existingBookings = await Promise.all(
       bookingIds.map((id) => contract.methods.bookings(id).call())

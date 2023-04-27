@@ -44,15 +44,31 @@ export const BookingsManager = () => {
     return <button onClick={handleClick}>Delete</button>;
   };
 
-  const handleEdit = async (id, numberOfGuests, name, date, time) => {
+  const handleEdit = async (
+    id,
+    numberOfGuests,
+    name,
+    email,
+    phone,
+    date,
+    time
+  ) => {
     try {
-      let result = await editBooking(id, numberOfGuests, name, date, time);
+      const concatenatedInfo = `${name}|${email}|${phone}`;
+
+      let result = await editBooking(
+        id,
+        numberOfGuests,
+        concatenatedInfo,
+        date,
+        time
+      );
       console.log(result);
 
       // update list after edit
       const updatedBookings = bookings.map((booking) =>
         booking.id === id
-          ? { ...booking, numberOfGuests, name, date, time }
+          ? { ...booking, numberOfGuests, name: concatenatedInfo, date, time }
           : booking
       );
       setBookings(updatedBookings);
@@ -62,6 +78,7 @@ export const BookingsManager = () => {
     }
   };
 
+
   return (
     <table>
       <thead>
@@ -69,6 +86,8 @@ export const BookingsManager = () => {
           <th>ID</th>
           <th>Date</th>
           <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
           <th>Party size</th>
           <th>Time</th>
           <th>Action</th>
