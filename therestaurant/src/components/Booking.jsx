@@ -35,6 +35,7 @@ export const Booking = (Admin) => {
 const [isNewBooking, setIsNewBooking] = useState(true);
 //const [editingBookingId, setEditingBookingId]=useState(null);
 
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
@@ -64,21 +65,47 @@ const [isNewBooking, setIsNewBooking] = useState(true);
   };
 
   const handleBooking = async () => {
-    const result = FinishBooking({
-      restaurantId,
-      name,
-      email,
-      phoneNumber,
-      date,
-      time: parseFloat(time),
-      partySize,
-      setIsAvailable,
-      setBookingMessage,
-      setBookingComplete,
-    });
-    setBookingSuccessful(result);
-    
+    if (!gdprAccepted || !name || !email || !phoneNumber) {
+      alert("Please fill in all required fields.");
+      return;
+    }
+
+    try {
+      const result = await createBooking(
+        restaurantId,
+        name,
+        email,
+        phoneNumber,
+        date,
+        parseFloat(time),
+        partySize,
+        gdprAccepted
+      );
+
+      let message;
+      if (partySize === "0") {
+        message = `Hi, Sebastian! You've been booked in for precisely 0.000 spots at ${time.slice(
+          0,
+          2
+        )}:${time.slice(2)}. Better squeeze in tight and cozy up! Welcome!`;
+      } else {
+        message = `Hi! We have received your booking for ${date} at ${time.slice(
+          0,
+          2
+        )}:${time.slice(2)}. We have reserved ${Math.ceil(
+          partySize / 6
+        )} table(s) for your party of ${partySize}. Welcome!`;
+        console.log("Booking created:", result);
+      }
+      setBookingMessage(message);
+      setIsAvailable(null); // reset!
+      setBookingComplete(true);
+      setBookingSuccessful(result);
+    } catch (error) {
+      console.error(error);
+    }
   };
+
 
   const handleReset = () => {
     setBookingMessage("");
@@ -146,13 +173,13 @@ const [isNewBooking, setIsNewBooking] = useState(true);
             bookingMessage={bookingMessage}
             setBookingMessage={setBookingMessage}
             setBookingComplete={setBookingComplete}
-            handleBooking={() => {
+            /* handleBooking={() => {
               if (!gdprAccepted || !name || !email || !phoneNumber) {
                 alert("Please fill in all required fields.");
               } else {
                 handleBooking();
               }
-            }}
+            }} */
           />
         </>
       )}

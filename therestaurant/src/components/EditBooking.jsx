@@ -3,6 +3,7 @@ import "./EditBooking.css";
 import { CheckAvailability } from "./CheckAvailability";
 import { timeSlots } from "./Timeslot";
 import { checkAvailability, connectToBlockchain } from "../services/blockchain";
+import  { parseConcatenatedInfo } from "./ShowBookings";
 
 const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -74,30 +75,35 @@ const useAvailabilityCheck = (
   ]);
 };
 
-
-
 export const EditBooking = ({
   bookingId,
   handleEdit,
   booking,
   handleNewSearch,
 }) => {
+  // extract name, email, and phone from booking.name
+  const {
+    name: parsedName,
+    email: parsedEmail,
+    phone: parsedPhone,
+  } = parseConcatenatedInfo(booking.name);
+
+  const [name, setName] = useState(parsedName);
+  const [email, setEmail] = useState(parsedEmail);
+  const [phone, setPhone] = useState(parsedPhone);
+
   const [showForm, setShowForm] = useState(false);
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
   const [numberOfGuests, setNumberOfGuests] = useState(booking.numberOfGuests);
-  const [name, setName] = useState(booking.name);
-  const [uncommittedName, setUncommittedName] = useState(name);
-
+  
   const [isAvailable, setIsAvailable] = useState(null);
   const [isOtherFieldsChanged, setIsOtherFieldsChanged] = useState(false);
-
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
-
+  const [uncommittedName, setUncommittedName] = useState(name);
   const debouncedName = useDebounce(uncommittedName, 50);
+  
   const currentDate = new Date().toISOString().split("T")[0];
-
-
 
   const [contract, setContract] = useState(null);
   useEffect(() => {
@@ -108,23 +114,21 @@ export const EditBooking = ({
     connect();
   }, []);
 
-
   useEffect(() => {
     setName(debouncedName);
   }, [debouncedName]);
 
-useAvailabilityCheck(
-  contract,
-  bookingId,
-  numberOfGuests,
-  date,
-  time,
-  booking.restaurantId,
-  setIsAvailable,
-  setAvailabilityChecked,
-  availabilityChecked
-);
-
+  useAvailabilityCheck(
+    contract,
+    bookingId,
+    numberOfGuests,
+    date,
+    time,
+    booking.restaurantId,
+    setIsAvailable,
+    setAvailabilityChecked,
+    availabilityChecked
+  );
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -133,6 +137,8 @@ useAvailabilityCheck(
         booking.id,
         numberOfGuests,
         name,
+        email,
+        phone,
         date,
         time
       );
@@ -245,6 +251,25 @@ useAvailabilityCheck(
             </select>
           </div>
           <div>
+            <label htmlFor="email">Email</label>
+            <input
+              type="email"
+              name="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="editInput"
+            />
+          </div>
+          <div>
+            <label htmlFor="phone">Phone</label>
+            <input
+              type="tel"
+              name="phone"
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              className="editInput"
+            />
+            <div></div>
             <label htmlFor="numberOfGuests">Party size</label>
             <input
               type="number"
@@ -256,7 +281,6 @@ useAvailabilityCheck(
               className="editInput"
             />
           </div>
-
 
           <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
             Save

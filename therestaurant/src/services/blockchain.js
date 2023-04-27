@@ -95,16 +95,23 @@ export const createBooking = async (
   phoneNumber,
   date,
   time,
-  partySize
+  partySize,
+  gdprAccepted
 ) => {
   const web3 = await getWeb3();
   const accounts = await web3.eth.getAccounts();
   const contract = await getContract(web3);
+  const concatenatedInfo = `${name}|${email}|${phoneNumber}`;
+  
+console.log(`Concatenated Info: ${concatenatedInfo}`);
+
+
 
   try {
     const result = await contract.methods
       .createBooking(
         partySize,
+        concatenatedInfo,
         name,
         date, 
         time, 
@@ -112,6 +119,7 @@ export const createBooking = async (
       )
       .send({ from: accounts[0] });
 
+     
     const tablesUsed = calculateTablesUsed(partySize);
 
     console.log(
@@ -122,6 +130,7 @@ export const createBooking = async (
     console.error(error);
   }
 };
+
 
 // CHECK TABLE AVAILABILITY BEFORE ENABLING BOOKING
 const calculateTablesUsed = (partySize) => {
@@ -193,6 +202,8 @@ export const checkAvailability = async (
 // EXTRACT ALL BOOKINGS FOR ADMIN
 export const getBookings = async (contract, restaurantId) => {
   try {
+    
+
     const bookingIds = await contract.methods.getBookings(restaurantId).call();
     const existingBookings = await Promise.all(
       bookingIds.map((id) => contract.methods.bookings(id).call())
