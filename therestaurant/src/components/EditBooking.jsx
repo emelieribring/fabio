@@ -136,7 +136,6 @@ useAvailabilityCheck(
         date,
         time
       );
-      console.log(result);
       setShowForm(false);
       setIsAvailable(null);
       setIsOtherFieldsChanged(false);
@@ -257,16 +256,7 @@ useAvailabilityCheck(
               className="editInput"
             />
           </div>
-          {/* <CheckAvailability
-            isAvailable={isAvailable}
-            setIsAvailable={setIsAvailable}
-            partySize={numberOfGuests}
-            time={time}
-            restaurantId={booking.restaurantId}
-            date={date}
-            timeSlots={timeSlots}
-            setAvailabilityChecked={setAvailabilityChecked}
-          /> */}
+
 
           <button onClick={handleSubmit} disabled={!isSaveEnabled()}>
             Save

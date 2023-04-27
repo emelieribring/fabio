@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
 import { fetchBookings } from "./FetchBookings.jsx";
-// import { getWeb3 } from "../services/blockchain.js"; // in order to fix MetaMask error when user denies MetaMask transaction to be executed
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
@@ -33,29 +32,6 @@ export const BookingsManager = () => {
       }
     };
 
-
- // Had to remove this fix as it generated trouble with the regular deleting functiuonality. Check again if we have all the time of the universe left?   
-
-/* // fixing MetaMask error when not completing deletion operation
- const handleDeleteBooking = async (id) => {
-   try {
-     const web3Instance = await getWeb3();
-     const transactionHash = await deleteBooking(id); // Get the transaction hash
-     const receipt = await web3Instance.eth.getTransactionReceipt(
-       transactionHash
-     ); // get the transaction receipt first!
-     if (receipt && receipt.status) {
-       // wait for successful transaction before updating bookings!
-       const updatedBookings = filterOutBooking(bookings, id);
-       setBookings(updatedBookings);
-     }
-   } catch (error) {
-     console.error(error);
-   }
- };
- */
-
-
   const DeleteBtn = ({ id, handleDeleteBooking }) => {
     const handleClick = async () => {
       try {
@@ -72,6 +48,14 @@ export const BookingsManager = () => {
     try {
       let result = await editBooking(id, numberOfGuests, name, date, time);
       console.log(result);
+
+      // update list after edit
+      const updatedBookings = bookings.map((booking) =>
+        booking.id === id
+          ? { ...booking, numberOfGuests, name, date, time }
+          : booking
+      );
+      setBookings(updatedBookings);
       return result;
     } catch (error) {
       console.error(error);
@@ -96,8 +80,6 @@ export const BookingsManager = () => {
         handleDeleteBooking={handleDeleteBooking}
         handleEdit={handleEdit}
       />
-      
-      
     </table>
   );
 };
