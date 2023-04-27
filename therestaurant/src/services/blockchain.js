@@ -154,11 +154,17 @@ export const checkAvailability = async (
 
     console.log("All Bookings:", bookings); // Log all bookings
 
-    // filter out the booking being edited or not, depending on isNewBooking value
+    // Filter out the booking being edited or not, depending on isNewBooking value
     const filteredBookings = isNewBooking
-      ? bookings
+      ? bookings.filter(
+          (booking) =>
+            booking.date === date && Number(booking.time) === Number(time)
+        )
       : bookings.filter(
-          (booking) => String(booking.id) !== String(editingBookingId)
+          (booking) =>
+            String(booking.id) !== String(editingBookingId) &&
+            booking.date === date &&
+            Number(booking.time) === Number(time)
         );
 
     console.log("Filtered Bookings:", filteredBookings);
