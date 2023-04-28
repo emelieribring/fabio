@@ -112,7 +112,6 @@ console.log(`Concatenated Info: ${concatenatedInfo}`);
       .createBooking(
         partySize,
         concatenatedInfo,
-        name,
         date, 
         time, 
         restaurantId

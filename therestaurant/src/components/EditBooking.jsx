@@ -1,9 +1,9 @@
 import React, { useState, useCallback, useEffect } from "react";
 import "./EditBooking.css";
-import { CheckAvailability } from "./CheckAvailability";
 import { timeSlots } from "./Timeslot";
+import styled from "styled-components";
 import { checkAvailability, connectToBlockchain } from "../services/blockchain";
-import  { parseConcatenatedInfo } from "./ShowBookings";
+import { parseConcatenatedInfo } from "./ShowBookings";
 
 const useDebounce = (value, delay) => {
   const [debouncedValue, setDebouncedValue] = useState(value);
@@ -21,6 +21,10 @@ const useDebounce = (value, delay) => {
   return debouncedValue;
 };
 
+const StyledEdit = styled.div`
+  width: 250px;
+`;
+
 const useAvailabilityCheck = (
   contract,
   bookingId,
@@ -34,10 +38,9 @@ const useAvailabilityCheck = (
 ) => {
   useEffect(() => {
     const checkForSlots = async () => {
-
       // checkpoint because I'm really getting brainf*cked
-      console.log("Inside useAvailabilityCheck, bookingId:", bookingId); 
-      
+      console.log("Inside useAvailabilityCheck, bookingId:", bookingId);
+
       const result = await checkAvailability(
         contract,
         restaurantId,
@@ -96,13 +99,13 @@ export const EditBooking = ({
   const [date, setDate] = useState(booking.date);
   const [time, setTime] = useState(booking.time);
   const [numberOfGuests, setNumberOfGuests] = useState(booking.numberOfGuests);
-  
+
   const [isAvailable, setIsAvailable] = useState(null);
   const [isOtherFieldsChanged, setIsOtherFieldsChanged] = useState(false);
   const [availabilityChecked, setAvailabilityChecked] = useState(false);
   const [uncommittedName, setUncommittedName] = useState(name);
   const debouncedName = useDebounce(uncommittedName, 50);
-  
+
   const currentDate = new Date().toISOString().split("T")[0];
 
   const [contract, setContract] = useState(null);

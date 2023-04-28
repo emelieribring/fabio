@@ -63,9 +63,6 @@ export const BookingsManager = () => {
         date,
         time
       );
-      console.log(result);
-
-      let result = await editBooking(id, numberOfGuests, name, date, time);
 
       // update list after edit
       const updatedBookings = bookings.map((booking) =>
