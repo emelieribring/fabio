@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { deleteBooking, editBooking } from "../services/blockchain.js";
 import { ShowBookings } from "./ShowBookings.jsx";
 import { fetchBookings } from "./FetchBookings.jsx";
+import { Booking } from "./Booking";
+
 
 export const BookingsManager = () => {
   const [bookings, setBookings] = useState([]);
@@ -29,6 +31,16 @@ export const BookingsManager = () => {
         setBookings(updatedBookings);
       } catch (error) {
         console.error(error);
+      }
+    };
+
+    const refreshBookings = async () => {
+      try {
+        let getBookings = await fetchBookings();
+        console.log(getBookings);
+        setBookings(getBookings);
+      } catch (e) {
+        console.error(e);
       }
     };
 
@@ -78,25 +90,28 @@ export const BookingsManager = () => {
   };
 
   return (
-    <table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Date</th>
-          <th>Name</th>
-          <th>Email</th>
-          <th>Phone</th>
-          <th>Party size</th>
-          <th>Time</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <ShowBookings
-        bookings={bookings}
-        DeleteBtn={DeleteBtn}
-        handleDeleteBooking={handleDeleteBooking}
-        handleEdit={handleEdit}
-      />
-    </table>
+    <div>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Party size</th>
+            <th>Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <ShowBookings
+          bookings={bookings}
+          DeleteBtn={DeleteBtn}
+          handleDeleteBooking={handleDeleteBooking}
+          handleEdit={handleEdit}
+        />
+      </table>
+    </div>
   );
 };

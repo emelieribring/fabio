@@ -6,10 +6,6 @@ import { FinishBooking } from "./FinishBooking";
 import { timeSlots } from "./Timeslot";
 import { createBooking } from "../services/blockchain.js";
 import styled from "styled-components";
-import {
-  checkAvailability,
-  connectToBlockchain,
-} from "../services/blockchain.js";
 
 const BookingsFont = styled.div`
   display: flex;
@@ -17,8 +13,8 @@ const BookingsFont = styled.div`
   justify-content: center;
 `;
 
-export const Booking = (Admin) => {
-  const isitAdmin = Admin.isAdmin;
+export const Booking = ({ isAdmin, refreshBookings }) => {
+  const isitAdmin = isAdmin;
   const [restaurantId, setRestaurantId] = useState("");
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
@@ -32,9 +28,7 @@ export const Booking = (Admin) => {
   const [gdprAccepted, setGdprAccepted] = useState(false);
   const [AvailabilityChecked, setAvailabilityChecked] = useState(false);
   const [bookingSuccessful, setBookingSuccessful] = useState(false);
-const [isNewBooking, setIsNewBooking] = useState(true);
-//const [editingBookingId, setEditingBookingId]=useState(null);
-
+  const [isNewBooking, setIsNewBooking] = useState(true);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -101,11 +95,20 @@ const [isNewBooking, setIsNewBooking] = useState(true);
       setIsAvailable(null); // reset!
       setBookingComplete(true);
       setBookingSuccessful(result);
+
+      // Reset GDPR checkbox
+      setGdprAccepted(false);
+      setName("");
+      setEmail("");
+      setPhoneNumber("");
+
+if (refreshBookings) {
+  refreshBookings();
+}
     } catch (error) {
       console.error(error);
     }
   };
-
 
   const handleReset = () => {
     setBookingMessage("");
@@ -115,9 +118,8 @@ const [isNewBooking, setIsNewBooking] = useState(true);
 
   const handleNewSearch = () => {
     handleReset();
-   // setIsAvailable(null);
   };
-  
+
   return (
     <div>
       {!isitAdmin && (
@@ -137,7 +139,6 @@ const [isNewBooking, setIsNewBooking] = useState(true);
       />
       <CheckAvailability
         isNewBooking={isNewBooking}
-      //editingBookingId={editingBookingId}
         isAvailable={isAvailable}
         setIsAvailable={setIsAvailable}
         partySize={partySize}
@@ -147,7 +148,6 @@ const [isNewBooking, setIsNewBooking] = useState(true);
         timeSlots={timeSlots}
         setAvailabilityChecked={setAvailabilityChecked}
         handleNewSearch={handleNewSearch}
-        
       />
       {isAvailable && !bookingComplete && (
         <>
@@ -161,6 +161,7 @@ const [isNewBooking, setIsNewBooking] = useState(true);
             gdprAccepted={gdprAccepted}
             setGdprAccepted={setGdprAccepted}
           />
+
           <FinishBooking
             restaurantId={restaurantId}
             name={name}
@@ -173,13 +174,14 @@ const [isNewBooking, setIsNewBooking] = useState(true);
             bookingMessage={bookingMessage}
             setBookingMessage={setBookingMessage}
             setBookingComplete={setBookingComplete}
-            /* handleBooking={() => {
+            onBookingSuccess={refreshBookings}
+            handleBooking={() => {
               if (!gdprAccepted || !name || !email || !phoneNumber) {
                 alert("Please fill in all required fields.");
               } else {
                 handleBooking();
               }
-            }} */
+            }}
           />
         </>
       )}
